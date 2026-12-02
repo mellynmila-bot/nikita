@@ -1,7 +1,6 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { useT } from "../i18n";
-import { IMAGES } from "../site.config";
 import { Reveal, SmartImage } from "./utils";
 
 function Word({ w, p, range }: { w: string; p: MotionValue<number>; range: [number, number] }) {
@@ -50,7 +49,7 @@ export function About() {
           <div className="wood aspect-[4/5] overflow-hidden rounded-[2.5rem] p-2 shadow-2xl">
             <motion.div style={{ y: imgY, scale: 1.12 }} className="h-full w-full overflow-hidden rounded-[2rem]">
               <SmartImage
-                src={IMAGES.interior}
+                src="https://i.ibb.co/GfnfJ3zc/unnamed-1.webp"
                 alt="Interior do Niquita Coffee Shop no Funchal"
                 loading="lazy"
                 className="h-full w-full object-cover"

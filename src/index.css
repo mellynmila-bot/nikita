@@ -170,6 +170,20 @@ body {
   scrollbar-width: none;
 }
 
+.marquee-slow {
+  animation-duration: 80s !important;
+}
+
+.pause-on-touch:hover .marquee-track,
+.pause-on-touch:active .marquee-track {
+  animation-play-state: paused;
+}
+
+.fade-edges {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

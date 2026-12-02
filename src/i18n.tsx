@@ -68,7 +68,7 @@ export const T = {
     status: { open: "Aberto agora", closed: "Fechado agora", until: "até às", opensAt: "abre às" },
     hero: {
       eyebrow: "Funchal · Madeira",
-      title: "O sítio onde o teu dia no Funchal sabe melhor.",
+      title: "Entras por um café. Ficas pelo bolo.",
       sub: "Café, pequeno-almoço, hambúrgueres, pepitos, bolos e smoothies, num espaço acolhedor de madeira e plantas. Aberto todos os dias.",
       book: "Reservar mesa",
       menu: "Ver ementa",
@@ -246,7 +246,7 @@ export const T = {
     status: { open: "Open now", closed: "Closed now", until: "until", opensAt: "opens at" },
     hero: {
       eyebrow: "Funchal · Madeira",
-      title: "The place where your day in Funchal tastes better.",
+      title: "You come for a coffee. You stay for the cake.",
       sub: "Coffee, breakfast, burgers, pepitos, cakes and smoothies in a cosy space of wood and plants. Open every day.",
       book: "Book a table",
       menu: "See the menu",
@@ -424,7 +424,7 @@ export const T = {
     status: { open: "Jetzt geöffnet", closed: "Jetzt geschlossen", until: "bis", opensAt: "öffnet um" },
     hero: {
       eyebrow: "Funchal · Madeira",
-      title: "Hier schmeckt dein Tag in Funchal einfach besser.",
+      title: "Du kommst für einen Kaffee. Du bleibst für den Kuchen.",
       sub: "Kaffee, Frühstück, Burger, Pepitos, Kuchen und Smoothies in gemütlichem Ambiente aus Holz und Pflanzen. Täglich geöffnet.",
       book: "Tisch reservieren",
       menu: "Speisekarte ansehen",
@@ -602,7 +602,7 @@ export const T = {
     status: { open: "Abierto ahora", closed: "Cerrado ahora", until: "hasta las", opensAt: "abre a las" },
     hero: {
       eyebrow: "Funchal · Madeira",
-      title: "El lugar donde tu día en Funchal sabe mejor.",
+      title: "Entras por un café. Te quedas por la tarta.",
       sub: "Café, desayunos, hamburguesas, pepitos, tartas y smoothies en un espacio acogedor de madera y plantas. Abierto todos los días.",
       book: "Reservar mesa",
       menu: "Ver la carta",

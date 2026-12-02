@@ -7,6 +7,7 @@ import { Services } from "./components/Services";
 import { MenuSection } from "./components/MenuSection";
 import { Gallery } from "./components/Gallery";
 import { About } from "./components/About";
+import { Feedbacks } from "./components/Feedbacks";
 import { InstagramSection } from "./components/InstagramSection";
 import { MapSection } from "./components/MapSection";
 import { ReserveForm } from "./components/ReserveForm";
@@ -27,6 +28,7 @@ export default function App() {
         <BigMarquee reverse dark />
         <Gallery />
         <About />
+        <Feedbacks />
         <InstagramSection />
         <MapSection />
         <ReserveForm />

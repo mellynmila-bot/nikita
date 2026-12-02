@@ -1,0 +1,528 @@
+PATCH v2 — Niquita Coffee Shop
+
+Novo título do hero + animação dos alimentos em "Serviços" + secção de Feedbacks
+
+Como usar: com o site já aberto no AI Studio, cola tudo entre === COLAR NO AI STUDIO === e === FIM ===. Fotos novas (opcionais, tira dos prints do Google e anexa com estes nomes): cafe-cappuccino.jpg, batido-caramelo.jpg. Se não anexares, o código usa as fotos que já existem e esconde as que faltarem.
+
+Antes de colar, 3 notas rápidas
+Título novo (escolhi o 1.º; troca se preferires):
+"Entras por um café. Ficas pelo bolo." ← usado no código (curto, memorável e liga com a frase da secção "A casa")
+"Café, burgers e bolos. O Funchal sabe melhor aqui."
+"Do primeiro café ao último bocado."
+Feedbacks fictícios: fiz, como pediste, mas cada cartão mostra uma etiqueta "Exemplo" e há um aviso na secção. Isto serve para o demo ao dono do restaurante. Antes de publicar, troca por avaliações reais (o Niquita tem avaliações públicas no Google e Tripadvisor; pede autorização ao dono para as usar). Publicar avaliações inventadas como se fossem reais é proibido pelas regras de consumo da UE e pode prejudicar o restaurante. Basta mudar DEMO_REVIEWS = false e substituir os textos.
+Preços: os menus que apareceram nos prints do Google têm preços diferentes entre versões (ex.: pratos a 11,99€ num menu antigo e 16,99€ no mais recente). Por isso não pus preços novos no site. Só os do menu vegano (que já estavam) ficam, e confirma esses com o dono.
+
+=== COLAR NO AI STUDIO ===
+
+CONTEXTO
+
+O site do Niquita Coffee Shop já está pronto e aprovado. NÃO reescrevas, NÃO refatores e NÃO redesenhes o site. Mantém tudo como está (design, cores, tipografia, componentes, i18n, formulário, mapa, SEO). Faz apenas as 4 alterações abaixo. Se algo não estiver descrito aqui, deixa igual.
+
+ALTERAÇÃO 1 — Novo título do Hero (mantém o subtítulo)
+
+No dicionário T, em cada idioma, troca apenas hero.title:
+
+ts
+pt: hero.title = "Entras por um café. Ficas pelo bolo."
+en: hero.title = "You come for a coffee. You stay for the cake."
+de: hero.title = "Du kommst für einen Kaffee. Du bleibst für den Kuchen."
+es: hero.title = "Entras por un café. Te quedas por la tarta."
+
+Não mexas no hero.sub, nos botões nem na animação do Hero. Em ecrãs pequenos o título deve quebrar em 3 linhas no máximo, sem cortar palavras. Atualiza também o meta.title? Não. Deixa o SEO como está.
+
+ALTERAÇÃO 2 — Animação dos alimentos na secção "Serviços" (id="servicos")
+
+O que fazer: mantém o cabeçalho da secção (eyebrow, título "Uma casa, muitas vontades." e subtítulo). Substitui apenas a grelha de cartões que está por baixo por um novo componente <FoodShowcase />.
+
+Como funciona: um painel verde/madeira com separadores (chips): Burgers · Bolos · Café · Pequeno-almoço · Batidos · Vegano. Cada separador mostra uma ilustração animada do alimento (ex.: o hambúrguer cai camada a camada e monta-se; o bolo sobe em camadas e o chocolate escorre; o café serve-se e deita vapor; as panquecas empilham-se e leva calda; o batido enche e leva natas; a taça vegana faz crescer folhas), mais 2 fotos reais em círculo que entram com um salto, o título e o texto. Muda sozinho a cada 6,5s quando a secção está visível (com barra de progresso no separador), para ao tocar, deixa deslizar com o dedo para o lado, e toca na ilustração para repetir a animação. Em prefers-reduced-motion não roda sozinho.
+
+Cria 3 ficheiros e usa-os na secção:
+
+2.1 stages.i18n.ts (textos dos 6 alimentos em 4 idiomas)
+ts
+import type { Lang } from "./i18n";
+
+export type StageId = "burgers" | "cakes" | "coffee" | "breakfast" | "smoothies" | "vegan";
+// [rótulo do separador, título, texto]
+export const STAGE_T: Record<Lang, Record<StageId, [string, string, string]>> = {
+  pt: {
+    burgers: ["Burgers", "Hambúrgueres & pepitos", "Hambúrgueres bem recheados, pepitos e cachorros com queijo e bacon, para quem chega com fome."],
+    cakes: ["Bolos", "Bolos & sobremesas", "Cheesecakes, bolos e doces na vitrine. Escolhe com os olhos."],
+    coffee: ["Café", "Café para todas as horas", "Espresso, cappuccino, latte, caramel macchiato e muito mais. O café que começa o dia e o prolonga."],
+    breakfast: ["Pequeno-almoço", "Pequeno-almoço", "Panquecas, omeletes, ovos com bacon, tostas e iogurte com fruta. Começa o dia como deve ser."],
+    smoothies: ["Batidos", "Smoothies & batidos", "Batidos e smoothies gelados, com chocolate, caramelo, fruta e natas."],
+    vegan: ["Vegano", "Opções veganas", "Empanada, arepa, prego, nuggets e prato vegano. Ninguém fica de fora da mesa."],
+  },
+  en: {
+    burgers: ["Burgers", "Burgers & pepitos", "Generously filled burgers, pepitos and hot dogs with cheese and bacon, for when you're hungry."],
+    cakes: ["Cakes", "Cakes & desserts", "Cheesecakes, cakes and sweets in the display. Choose with your eyes."],
+    coffee: ["Coffee", "Coffee for every hour", "Espresso, cappuccino, latte, caramel macchiato and more. The coffee that starts your day and stretches it."],
+    breakfast: ["Breakfast", "Breakfast", "Pancakes, omelettes, eggs with bacon, toasts and yoghurt with fruit. Start the day right."],
+    smoothies: ["Shakes", "Smoothies & shakes", "Iced smoothies and shakes with chocolate, caramel, fruit and whipped cream."],
+    vegan: ["Vegan", "Vegan options", "Empanada, arepa, prego, nuggets and a vegan plate. Everyone has a seat at the table."],
+  },
+  de: {
+    burgers: ["Burger", "Burger & Pepitos", "Reichlich belegte Burger, Pepitos und Hot Dogs mit Käse und Speck für den großen Hunger."],
+    cakes: ["Kuchen", "Kuchen & Desserts", "Cheesecakes, Kuchen und Süßes in der Vitrine. Such dir etwas mit den Augen aus."],
+    coffee: ["Kaffee", "Kaffee für jede Stunde", "Espresso, Cappuccino, Latte, Caramel Macchiato und mehr. Der Kaffee, der den Tag startet und verlängert."],
+    breakfast: ["Frühstück", "Frühstück", "Pancakes, Omeletts, Eier mit Speck, Toasts und Joghurt mit Früchten. Ein guter Start in den Tag."],
+    smoothies: ["Shakes", "Smoothies & Shakes", "Eiskalte Smoothies und Shakes mit Schokolade, Karamell, Früchten und Sahne."],
+    vegan: ["Vegan", "Vegane Optionen", "Empanada, Arepa, Prego, Nuggets und ein veganer Teller. Bei uns hat jeder einen Platz am Tisch."],
+  },
+  es: {
+    burgers: ["Burgers", "Hamburguesas y pepitos", "Hamburguesas bien rellenas, pepitos y perritos con queso y bacon para cuando llegas con hambre."],
+    cakes: ["Tartas", "Tartas y postres", "Cheesecakes, tartas y dulces en la vitrina. Elige con los ojos."],
+    coffee: ["Café", "Café a todas horas", "Espresso, cappuccino, latte, caramel macchiato y mucho más. El café que empieza el día y lo alarga."],
+    breakfast: ["Desayuno", "Desayuno", "Tortitas, tortillas, huevos con bacon, tostadas y yogur con fruta. Empieza el día como se debe."],
+    smoothies: ["Batidos", "Smoothies y batidos", "Smoothies y batidos helados, con chocolate, caramelo, fruta y nata."],
+    vegan: ["Vegano", "Opciones veganas", "Empanada, arepa, prego, nuggets y plato vegano. Nadie se queda fuera de la mesa."],
+  },
+};
+2.2 FoodArt.tsx (as 6 ilustrações animadas em SVG)
+tsx
+import { motion } from "motion/react";
+
+const fb = { transformBox: "fill-box" as const, transformOrigin: "center" as const };
+const fbBottom = { transformBox: "fill-box" as const, transformOrigin: "50% 100%" as const };
+const fbTop = { transformBox: "fill-box" as const, transformOrigin: "50% 0%" as const };
+
+// queda com salto (spring)
+const drop = (delay = 0, y = -280) => ({
+  initial: { y, opacity: 0 },
+  animate: { y: 0, opacity: 1 },
+  transition: { type: "spring" as const, stiffness: 170, damping: 13, delay },
+});
+
+const Spark = ({ x, y, s = 1, delay = 0 }: { x: number; y: number; s?: number; delay?: number }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <motion.path d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#F5B400" style={fb}
+      initial={{ scale: 0 }} animate={{ scale: [0, 1, 0.6, 1, 0], rotate: [0, 90] }}
+      transition={{ delay, duration: 2.4, repeat: Infinity, repeatDelay: 0.8 }} />
+  </g>
+);
+
+const Shadow = ({ delay = 0 }) => (
+  <motion.ellipse cx="200" cy="346" rx="130" ry="13" fill="rgba(0,0,0,.28)" style={fb}
+    initial={{ scaleX: 0.3, opacity: 0 }} animate={{ scaleX: 1, opacity: 1 }} transition={{ duration: 0.9, delay }} />
+);
+
+/* 1) HAMBÚRGUER — cai camada a camada e monta-se */
+export function BurgerArt() {
+  return (
+    <svg viewBox="0 0 400 400" className="h-full w-full" role="img" aria-label="Hambúrguer">
+      <Shadow />
+      <motion.g animate={{ y: [0, -7, 0] }} transition={{ delay: 2.4, duration: 2.6, repeat: Infinity, ease: "easeInOut" }}>
+        <motion.g {...drop(0.05)}>
+          <path d="M88 298 H312 V310 Q312 332 290 332 H110 Q88 332 88 310 Z" fill="#D58A2E" />
+        </motion.g>
+        <motion.g {...drop(0.3)}>
+          <rect x="80" y="266" width="240" height="34" rx="17" fill="#4E2B1B" />
+          <rect x="96" y="272" width="90" height="6" rx="3" fill="rgba(255,255,255,.12)" />
+        </motion.g>
+        <motion.g {...drop(0.55)}>
+          <path d="M78 250 H322 V262 H284 L272 284 Q266 290 260 284 L252 262 H132 L122 276 Q116 282 110 276 L104 262 H78 Z" fill="#F5B400" />
+        </motion.g>
+        <motion.g {...drop(0.8)}>
+          <path d="M72 246 Q92 228 112 246 Q132 228 152 246 Q172 228 192 246 Q212 228 232 246 Q252 228 272 246 Q292 228 312 246 Q322 238 328 248 V252 H72 Z" fill="#6FA357" />
+        </motion.g>
+        <motion.g {...drop(1.05)}>
+          <ellipse cx="150" cy="232" rx="44" ry="10" fill="#D9472B" />
+          <ellipse cx="250" cy="232" rx="44" ry="10" fill="#D9472B" />
+        </motion.g>
+        <motion.g {...drop(1.3, -320)}>
+          <path d="M84 224 C84 148 132 114 200 114 C268 114 316 148 316 224 Q316 234 304 234 H96 Q84 234 84 224 Z" fill="#E3A24A" />
+          <path d="M120 164 Q150 130 200 128" stroke="rgba(255,255,255,.45)" strokeWidth="8" strokeLinecap="round" fill="none" />
+          {[[160, 152, -20], [204, 140, 10], [246, 154, 25], [182, 178, 5], [228, 176, -15], [140, 194, 20], [262, 196, -10]].map(([x, y, r], k) => (
+            <motion.ellipse key={k} cx={x} cy={y} rx="7" ry="3.6" fill="#FFF3D2" transform={`rotate(${r} ${x} ${y})`} style={fb}
+              initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 1.9 + k * 0.06, type: "spring", stiffness: 300, damping: 12 }} />
+          ))}
+        </motion.g>
+      </motion.g>
+      <Spark x={78} y={120} delay={2.2} />
+      <Spark x={330} y={170} s={0.8} delay={3} />
+    </svg>
+  );
+}
+
+/* 2) BOLO (cheesecake de Oreo) — sobe em camadas, chocolate escorre, Oreos saltam */
+export function CakeArt() {
+  return (
+    <svg viewBox="0 0 400 400" className="h-full w-full" role="img" aria-label="Bolo">
+      <motion.ellipse cx="200" cy="318" rx="150" ry="22" fill="#F6EEDC" style={fb} initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ duration: 0.5 }} />
+      <ellipse cx="200" cy="314" rx="130" ry="14" fill="rgba(0,0,0,.08)" />
+      <motion.g animate={{ y: [0, -5, 0] }} transition={{ delay: 2.4, duration: 2.8, repeat: Infinity, ease: "easeInOut" }}>
+        <motion.rect x="108" y="282" width="184" height="26" rx="8" fill="#3E2A1D" style={fbBottom}
+          initial={{ scaleY: 0 }} animate={{ scaleY: 1 }} transition={{ duration: 0.45, delay: 0.2 }} />
+        <motion.rect x="108" y="192" width="184" height="92" rx="4" fill="#FBF1DC" style={fbBottom}
+          initial={{ scaleY: 0 }} animate={{ scaleY: 1 }} transition={{ duration: 0.7, delay: 0.55, ease: "easeOut" }} />
+        <rect x="108" y="192" width="34" height="92" fill="rgba(0,0,0,.05)" />
+        <motion.path d="M106 178 H294 V200 H272 Q268 226 260 200 H212 Q208 240 200 200 H152 Q148 218 142 200 H106 Z" fill="#4A2A1A" style={fbTop}
+          initial={{ scaleY: 0 }} animate={{ scaleY: 1 }} transition={{ duration: 0.9, delay: 1.2, ease: "easeOut" }} />
+        {[[162, 166, -12, 1.9], [240, 168, 14, 2.05]].map(([x, y, r, d], k) => (
+          <motion.g key={k} {...drop(d as number, -240)}>
+            <g transform={`rotate(${r} ${x} ${y})`}>
+              <rect x={(x as number) - 28} y={(y as number) - 12} width="56" height="10" rx="5" fill="#2B1B14" />
+              <rect x={(x as number) - 24} y={(y as number) - 3} width="48" height="5" fill="#FBF1DC" />
+              <rect x={(x as number) - 28} y={(y as number) + 1} width="56" height="10" rx="5" fill="#2B1B14" />
+            </g>
+          </motion.g>
+        ))}
+      </motion.g>
+      <Spark x={92} y={150} delay={2.6} />
+      <Spark x={316} y={128} s={0.8} delay={3.2} />
+    </svg>
+  );
+}
+
+/* 3) CAFÉ — a chávena serve-se, arte de leite e vapor em loop */
+export function CoffeeArt() {
+  return (
+    <svg viewBox="0 0 400 400" className="h-full w-full" role="img" aria-label="Café">
+      <motion.ellipse cx="200" cy="322" rx="132" ry="17" fill="#E9DDC8" style={fb} initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ duration: 0.5 }} />
+      <motion.g {...drop(0.2, -240)}>
+        <path d="M286 236 Q342 234 334 272 Q328 300 272 294" stroke="#F6EEDC" strokeWidth="15" fill="none" strokeLinecap="round" />
+        <path d="M112 216 H288 L268 298 Q200 330 132 298 Z" fill="#F6EEDC" />
+        <path d="M112 216 H150 L156 308 Q140 304 132 298 Z" fill="rgba(0,0,0,.06)" />
+        <ellipse cx="200" cy="216" rx="88" ry="14" fill="#4A2A1A" />
+      </motion.g>
+      <motion.path d="M200 214 C186 202 174 216 200 228 C226 216 214 202 200 214 Z" fill="#F6EEDC" style={fb}
+        initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 1, type: "spring", stiffness: 220, damping: 12 }} />
+      {[0, 1, 2].map((k) => (
+        <motion.path key={k} d={`M${160 + k * 40} 196 C${144 + k * 40} 170 ${182 + k * 40} 158 ${164 + k * 40} 126`}
+          stroke="#F6EEDC" strokeWidth="8" strokeLinecap="round" fill="none"
+          initial={{ pathLength: 0, opacity: 0 }} animate={{ pathLength: [0, 1, 1], opacity: [0, 0.85, 0], y: [0, -14, -26] }}
+          transition={{ duration: 2.6, repeat: Infinity, delay: 1.1 + k * 0.55, ease: "easeInOut" }} />
+      ))}
+      {[0, 1, 2, 3].map((k) => (
+        <motion.ellipse key={k} cx={120 + k * 54} cy="350" rx="6" ry="3.4" fill="#4A2A1A" style={fb}
+          initial={{ scale: 0, y: -60 }} animate={{ scale: 1, y: 0 }} transition={{ delay: 1.4 + k * 0.12, type: "spring", stiffness: 260, damping: 12 }} />
+      ))}
+      <Spark x={96} y={170} delay={2.4} />
+    </svg>
+  );
+}
+
+/* 4) PEQUENO-ALMOÇO (panquecas) — empilham-se, manteiga e calda a escorrer */
+export function PancakeArt() {
+  const ys = [284, 250, 216, 182];
+  return (
+    <svg viewBox="0 0 400 400" className="h-full w-full" role="img" aria-label="Panquecas">
+      <motion.ellipse cx="200" cy="334" rx="150" ry="20" fill="#F6EEDC" style={fb} initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ duration: 0.5 }} />
+      <motion.g animate={{ y: [0, -5, 0] }} transition={{ delay: 2.6, duration: 2.8, repeat: Infinity, ease: "easeInOut" }}>
+        {ys.map((y, k) => (
+          <motion.g key={y} {...drop(0.2 + k * 0.28)}>
+            <rect x="96" y={y} width="208" height="36" rx="18" fill="#D98E3A" />
+            <rect x="108" y={y + 4} width="184" height="10" rx="5" fill="rgba(255,255,255,.22)" />
+          </motion.g>
+        ))}
+        <motion.rect x="172" y="154" width="56" height="26" rx="6" fill="#FFE08A" {...drop(1.5, -200)} />
+        <motion.path d="M100 184 Q200 150 300 184 V196 Q296 224 286 196 Q278 240 266 196 H134 Q126 228 116 196 Q106 212 100 196 Z" fill="#8A3F1A" style={fbTop}
+          initial={{ scaleY: 0 }} animate={{ scaleY: 1 }} transition={{ delay: 1.9, duration: 1.1, ease: "easeOut" }} />
+      </motion.g>
+      {[[104, 120], [300, 140]].map(([x, y], k) => <Spark key={k} x={x} y={y} s={0.85} delay={2.6 + k * 0.5} />)}
+    </svg>
+  );
+}
+
+/* 5) BATIDO — o copo enche, natas e palhinha */
+export function ShakeArt() {
+  const bowl = "M128 134 H272 C276 234 244 278 222 292 H178 C156 278 124 234 128 134 Z";
+  return (
+    <svg viewBox="0 0 400 400" className="h-full w-full" role="img" aria-label="Batido">
+      <defs><clipPath id="bowl"><path d={bowl} /></clipPath></defs>
+      <Shadow />
+      <rect x="192" y="292" width="16" height="44" rx="4" fill="rgba(255,255,255,.35)" />
+      <ellipse cx="200" cy="340" rx="54" ry="9" fill="rgba(255,255,255,.35)" />
+      <g clipPath="url(#bowl)">
+        <motion.rect x="110" width="180" fill="#E8D3B1" initial={{ y: 300, height: 0 }} animate={{ y: 196, height: 104 }} transition={{ duration: 1.1, delay: 0.2, ease: "easeOut" }} />
+        <motion.rect x="110" width="180" fill="#6B3A22" initial={{ y: 196, height: 0 }} animate={{ y: 146, height: 50 }} transition={{ duration: 0.8, delay: 1.2, ease: "easeOut" }} />
+        {[[160, 250], [210, 262], [186, 230], [236, 238]].map(([x, y], k) => (
+          <motion.circle key={k} cx={x} cy={y} r="5" fill="#3A241A" style={fb} initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 1.2 + k * 0.1 }} />
+        ))}
+        {[0, 1, 2].map((k) => (
+          <motion.circle key={k} cx={160 + k * 36} cy="280" r="4" fill="rgba(255,255,255,.55)"
+            animate={{ y: [0, -110], opacity: [0.7, 0] }} transition={{ duration: 2.4, repeat: Infinity, delay: 2 + k * 0.6 }} />
+        ))}
+      </g>
+      <path d={bowl} fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.6)" strokeWidth="4" />
+      {[{ cy: 128, rx: 78, ry: 20, d: 1.9 }, { cy: 104, rx: 58, ry: 18, d: 2.1 }, { cy: 84, rx: 36, ry: 15, d: 2.3 }].map((c) => (
+        <motion.ellipse key={c.cy} cx="200" cy={c.cy} rx={c.rx} ry={c.ry} fill="#FFF8EA" style={fbBottom}
+          initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: c.d, type: "spring", stiffness: 220, damping: 12 }} />
+      ))}
+      <motion.path d="M238 150 L266 38" stroke="#F5B400" strokeWidth="11" strokeLinecap="round" fill="none"
+        initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 2.4, duration: 0.6 }} />
+      <Spark x={96} y={150} delay={3} />
+      <Spark x={318} y={200} s={0.8} delay={3.5} />
+    </svg>
+  );
+}
+
+/* 6) VEGANO — taça com folhas a crescer e tomates */
+const Leaf = ({ x, y, r, delay, color = "#6FA357" }: { x: number; y: number; r: number; delay: number; color?: string }) => (
+  <g transform={`translate(${x} ${y}) rotate(${r})`}>
+    <motion.g animate={{ rotate: [0, 3, -3, 0] }} transition={{ delay: delay + 1, duration: 4, repeat: Infinity, ease: "easeInOut" }} style={fbBottom}>
+      <motion.path d="M0 0 C-34 -40 -34 -96 0 -128 C34 -96 34 -40 0 0 Z" fill={color} style={fbBottom}
+        initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay, type: "spring", stiffness: 140, damping: 12 }} />
+    </motion.g>
+  </g>
+);
+export function VeganArt() {
+  return (
+    <svg viewBox="0 0 400 400" className="h-full w-full" role="img" aria-label="Prato vegano">
+      <Shadow />
+      <Leaf x={200} y={250} r={0} delay={0.6} color="#7FB069" />
+      <Leaf x={190} y={252} r={-38} delay={0.8} color="#5E9453" />
+      <Leaf x={210} y={252} r={38} delay={1} color="#5E9453" />
+      <Leaf x={180} y={256} r={-72} delay={1.2} color="#A9BFA0" />
+      <Leaf x={220} y={256} r={72} delay={1.4} color="#A9BFA0" />
+      <motion.g {...drop(0.1, -220)}>
+        <path d="M96 238 H304 C304 306 262 336 200 336 C138 336 96 306 96 238 Z" fill="#F6EEDC" />
+        <path d="M96 238 H132 C136 290 156 318 176 330 C130 318 98 290 96 238 Z" fill="rgba(0,0,0,.07)" />
+        <rect x="92" y="230" width="216" height="14" rx="7" fill="#E9DDC8" />
+      </motion.g>
+      {[[150, 246], [200, 252], [250, 246]].map(([x, y], k) => (
+        <motion.circle key={k} cx={x} cy={y} r="13" fill="#D9472B" style={fb} initial={{ scale: 0, y: -40 }} animate={{ scale: 1, y: 0 }}
+          transition={{ delay: 1.7 + k * 0.15, type: "spring", stiffness: 260, damping: 11 }} />
+      ))}
+      <Spark x={96} y={130} delay={2.4} />
+      <Spark x={310} y={110} s={0.8} delay={3} />
+    </svg>
+  );
+}
+2.3 FoodShowcase.tsx (o painel com separadores, fotos e auto-play)
+tsx
+import { useEffect, useRef, useState } from "react";
+import { motion, AnimatePresence, useInView, useReducedMotion } from "motion/react";
+import { useT } from "./i18n";
+import { STAGE_T, StageId } from "./stages.i18n";
+import { BurgerArt, CakeArt, CoffeeArt, PancakeArt, ShakeArt, VeganArt } from "./FoodArt";
+
+const DURATION = 6500;
+const STAGES: { id: StageId; Art: () => JSX.Element; bg: string; photos: [string, string] }[] = [
+  { id: "burgers",   Art: BurgerArt,   bg: "#2F5B3E", photos: ["/images/burger.jpg", "/images/ig-4.jpg"] },
+  { id: "cakes",     Art: CakeArt,     bg: "#4A3220", photos: ["/images/bolo-oreo.jpg", "/images/ig-2.jpg"] },
+  { id: "coffee",    Art: CoffeeArt,   bg: "#7A5232", photos: ["/images/cafe-cappuccino.jpg", "/images/interior.jpg"] },
+  { id: "breakfast", Art: PancakeArt,  bg: "#2A4A35", photos: ["/images/pequeno-almoco.jpg", "/images/ig-1.jpg"] },
+  { id: "smoothies", Art: ShakeArt,    bg: "#5A3A2A", photos: ["/images/batido-chocolate.jpg", "/images/batido-caramelo.jpg"] },
+  { id: "vegan",     Art: VeganArt,    bg: "#1F3A2B", photos: ["/images/ig-3.jpg", "/images/ementa-vegana.jpg"] },
+];
+
+function Bubble({ src, className, delay }: { src: string; className: string; delay: number }) {
+  const [ok, setOk] = useState(true);
+  if (!ok) return null; // se a foto não existir, esconde
+  return (
+    <motion.img src={src} alt="" loading="lazy" decoding="async" onError={() => setOk(false)}
+      className={`absolute h-24 w-24 rounded-full border-4 border-[var(--mustard)] object-cover shadow-xl md:h-32 md:w-32 ${className}`}
+      initial={{ scale: 0, rotate: -30, opacity: 0 }} animate={{ scale: 1, rotate: 0, opacity: 1 }}
+      transition={{ type: "spring", stiffness: 200, damping: 14, delay }} />
+  );
+}
+
+export function FoodShowcase() {
+  const { t, lang } = useT();
+  const reduce = useReducedMotion();
+  const wrap = useRef<HTMLDivElement>(null);
+  const inView = useInView(wrap, { amount: 0.35 });
+  const [i, setI] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [replay, setReplay] = useState(0);
+  const auto = inView && !paused && !reduce;
+
+  useEffect(() => { if (!inView) setPaused(false); }, [inView]);
+  useEffect(() => {
+    if (!auto) return;
+    const id = setTimeout(() => { setI((v) => (v + 1) % STAGES.length); setReplay((r) => r + 1); }, DURATION);
+    return () => clearTimeout(id);
+  }, [i, auto]);
+
+  const go = (n: number) => { setI((n + STAGES.length) % STAGES.length); setReplay((r) => r + 1); };
+  const s = STAGES[i];
+  const [, title, desc] = STAGE_T[lang][s.id];
+
+  return (
+    <div ref={wrap} onPointerDown={() => setPaused(true)} className="relative mt-10 overflow-hidden rounded-[2.5rem] text-cream shadow-2xl">
+      <motion.div className="absolute inset-0" animate={{ backgroundColor: s.bg }} transition={{ duration: 0.8 }} />
+
+      {/* Separadores */}
+      <div role="tablist" className="no-scrollbar relative z-10 flex gap-2 overflow-x-auto p-4 md:p-6">
+        {STAGES.map((x, n) => (
+          <button key={x.id} role="tab" aria-selected={i === n} onClick={() => go(n)}
+            className={`relative shrink-0 overflow-hidden rounded-full px-5 py-2.5 text-sm font-bold transition ${i === n ? "bg-[var(--mustard)] text-[var(--charcoal)]" : "bg-white/10 text-cream"}`}>
+            {STAGE_T[lang][x.id][0]}
+            {i === n && auto && (
+              <motion.span key={`${i}-${replay}`} className="absolute inset-x-0 bottom-0 h-1 origin-left bg-black/35"
+                initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: DURATION / 1000, ease: "linear" }} />
+            )}
+          </button>
+        ))}
+      </div>
+
+      <div className="relative z-10 grid items-center gap-4 p-4 pb-8 md:grid-cols-2 md:gap-10 md:p-10">
+        {/* Ilustração + fotos (desliza para mudar; toca para repetir) */}
+        <motion.div drag="x" dragConstraints={{ left: 0, right: 0 }} dragElastic={0.25} style={{ touchAction: "pan-y" }}
+          onDragEnd={(_, info) => { if (info.offset.x < -60) go(i + 1); else if (info.offset.x > 60) go(i - 1); }}
+          className="relative mx-auto aspect-square w-full max-w-[460px] cursor-grab active:cursor-grabbing">
+          <motion.div className="absolute inset-[5%] bg-white/10"
+            animate={{ borderRadius: ["45% 55% 60% 40% / 50% 40% 60% 50%", "58% 42% 40% 60% / 42% 58% 42% 58%", "45% 55% 60% 40% / 50% 40% 60% 50%"] }}
+            transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }} />
+          <AnimatePresence mode="wait">
+            <motion.div key={`${s.id}-${replay}`} className="absolute inset-0" exit={{ opacity: 0, scale: 0.92 }} transition={{ duration: 0.25 }}
+              onClick={() => setReplay((r) => r + 1)}>
+              <div className="absolute inset-[8%]"><s.Art /></div>
+              <Bubble src={s.photos[0]} className="-bottom-2 -left-1 md:-left-6" delay={0.5} />
+              <Bubble src={s.photos[1]} className="-right-1 top-0 md:-right-6" delay={0.8} />
+            </motion.div>
+          </AnimatePresence>
+        </motion.div>
+
+        {/* Texto */}
+        <div className="min-h-[200px] text-center md:text-left">
+          <AnimatePresence mode="wait">
+            <motion.div key={s.id} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.45 }}>
+              <h3 className="font-display text-4xl font-extrabold leading-tight md:text-6xl">{title}</h3>
+              <p className="mx-auto mt-4 max-w-md text-lg text-cream/85 md:mx-0">{desc}</p>
+              <a href="#reservar" className="btn btn-primary mt-7">{t.hero.book}</a>
+            </motion.div>
+          </AnimatePresence>
+          <div className="mt-6 flex items-center justify-center gap-2 md:justify-start" aria-hidden>
+            {STAGES.map((x, n) => <span key={x.id} className={`h-2 rounded-full transition-all ${i === n ? "w-8 bg-[var(--mustard)]" : "w-2 bg-white/30"}`} />)}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+2.4 Onde usar
+
+No componente Services (id="servicos"): mantém o <Reveal> com eyebrow/título/subtítulo e troca o bloco <div className="mt-12 grid gap-5 md:grid-cols-6"> … </div> por:
+
+tsx
+<FoodShowcase />
+
+Remove os imports que ficarem sem uso. Não mexas no resto da secção.
+
+ALTERAÇÃO 3 — Nova secção de Feedbacks (entre "A casa" e "Instagram")
+
+Comportamento: título "Quem entra, volta." com estrelas que acendem uma a uma; duas faixas de cartões a deslizar em sentidos opostos (como o marquee gigante), que pausam ao tocar/passar o rato; cada cartão tem estrelas, texto na língua do cliente (PT/EN/DE/ES), nome, origem e etiqueta "Exemplo" enquanto DEMO_REVIEWS = true. Por baixo, botão "Ver avaliações no Google".
+
+3.1 CSS (acrescenta ao index.css, sem apagar nada)
+css
+.marquee-slow { animation-duration: 80s !important; }
+.pause-on-touch:hover .marquee-track,
+.pause-on-touch:active .marquee-track { animation-play-state: paused; }
+.fade-edges {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+3.2 Feedbacks.tsx
+tsx
+import { motion } from "motion/react";
+import { Star } from "lucide-react";
+import { useT, Lang } from "./i18n";
+import { SITE } from "./site.config";
+import { Reveal } from "./utils";
+
+/** true = mostra a etiqueta "Exemplo" (demo para o dono). Mudar para false SÓ com avaliações reais. */
+const DEMO_REVIEWS = true;
+
+const FEED_T: Record<Lang, { eyebrow: string; title: string; sub: string; demo: string; google: string; example: string }> = {
+  pt: { eyebrow: "Avaliações", title: "Quem entra, volta.", sub: "Algumas palavras de quem já passou pelo Niquita.", demo: "Exemplos ilustrativos. Serão substituídos pelas avaliações reais dos clientes.", google: "Ver avaliações no Google", example: "Exemplo" },
+  en: { eyebrow: "Reviews", title: "Come once, come back.", sub: "A few words from people who stopped by Niquita.", demo: "Illustrative examples. They will be replaced by real customer reviews.", google: "See reviews on Google", example: "Example" },
+  de: { eyebrow: "Bewertungen", title: "Wer kommt, kommt wieder.", sub: "Ein paar Worte von Gästen, die schon bei Niquita waren.", demo: "Beispielhafte Darstellung. Sie werden durch echte Gästebewertungen ersetzt.", google: "Bewertungen auf Google ansehen", example: "Beispiel" },
+  es: { eyebrow: "Opiniones", title: "Quien viene, vuelve.", sub: "Unas palabras de quienes ya pasaron por Niquita.", demo: "Ejemplos ilustrativos. Serán sustituidos por opiniones reales de clientes.", google: "Ver opiniones en Google", example: "Ejemplo" },
+};
+
+// Textos de EXEMPLO (cada um na língua do "cliente"). Substituir por avaliações reais antes de publicar.
+const REVIEWS = [
+  { name: "Marta S.", from: "Funchal", flag: "🇵🇹", text: "Vim buscar um café e acabei a comer a cheesecake de Oreo. Espaço giro, atendimento simpático e ficámos mais tempo do que pensávamos." },
+  { name: "Emily R.", from: "United Kingdom", flag: "🇬🇧", text: "Great spot for breakfast. The pancakes were delicious and the staff were super friendly. We came back the next day." },
+  { name: "Jonas K.", from: "Deutschland", flag: "🇩🇪", text: "Toller Burger und eine gemütliche Atmosphäre. Genau das Richtige nach einem Tag in Funchal." },
+  { name: "Lucía M.", from: "España", flag: "🇪🇸", text: "Pedimos arepa y pepito, todo muy rico. Además tienen opciones veganas, algo que se agradece mucho." },
+  { name: "Rui P.", from: "Câmara de Lobos", flag: "🇵🇹", text: "Os batidos são uma loucura e o ambiente é muito acolhedor. Bom para ir com amigos ou ficar um bocadinho com um café." },
+  { name: "Sophie L.", from: "France", flag: "🇫🇷", text: "Cosy place with wooden tables and plants. We loved the vegan options, we shared the vegan arepa and the empanada." },
+];
+
+function Stars() {
+  return (
+    <div className="flex gap-0.5" aria-label="5 / 5">
+      {[0, 1, 2, 3, 4].map((k) => (
+        <motion.span key={k} initial={{ scale: 0, rotate: -40 }} whileInView={{ scale: 1, rotate: 0 }} viewport={{ once: true }}
+          transition={{ delay: 0.15 * k, type: "spring", stiffness: 300, damping: 12 }}>
+          <Star size={18} className="fill-[var(--mustard)] text-[var(--mustard)]" />
+        </motion.span>
+      ))}
+    </div>
+  );
+}
+
+function Card({ r, label }: { r: (typeof REVIEWS)[number]; label: string }) {
+  return (
+    <figure className="relative mr-4 w-[300px] shrink-0 rounded-[2rem] bg-white p-6 shadow-[0_24px_50px_-30px_rgba(31,58,43,.7)] md:mr-6 md:w-[380px]">
+      {DEMO_REVIEWS && <span className="absolute right-5 top-5 rounded-full bg-[var(--cream)] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#8a7a58]">{label}</span>}
+      <Stars />
+      <blockquote className="mt-3 text-[15px] leading-relaxed text-[var(--charcoal)] md:text-base">“{r.text}”</blockquote>
+      <figcaption className="mt-4 flex items-center gap-3">
+        <span className="grid h-10 w-10 place-items-center rounded-full bg-[var(--forest)] font-display text-lg font-extrabold text-[var(--mustard)]">{r.name[0]}</span>
+        <span className="text-sm leading-tight"><b className="block">{r.name}</b><span className="text-[#6b6b6b]">{r.flag} {r.from}</span></span>
+      </figcaption>
+    </figure>
+  );
+}
+
+function Row({ items, reverse, label }: { items: typeof REVIEWS; reverse?: boolean; label: string }) {
+  const loop = [...items, ...items, ...items, ...items]; // repetido para o ciclo ser infinito sem saltos
+  return (
+    <div className="pause-on-touch fade-edges overflow-hidden py-3">
+      <div className={`marquee-track marquee-slow ${reverse ? "reverse" : ""}`}>
+        {[0, 1].map((k) => (
+          <div key={k} className="flex shrink-0">{loop.map((r, i) => <Card key={`${k}-${i}`} r={r} label={label} />)}</div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function Feedbacks() {
+  const { lang } = useT();
+  const f = FEED_T[lang];
+  const mapsReviews = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(SITE.mapsQuery)}`;
+  return (
+    <section id="avaliacoes" className="overflow-hidden bg-[var(--cream)] py-20 md:py-28">
+      <div className="mx-auto max-w-6xl px-4 md:px-8">
+        <Reveal className="text-center">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--mustard-deep)]">{f.eyebrow}</p>
+          <h2 className="font-display mt-2 text-4xl font-extrabold md:text-6xl">{f.title}</h2>
+          <div className="mt-4 flex justify-center"><Stars /></div>
+          <p className="mx-auto mt-3 max-w-md text-[#5b5240]">{f.sub}</p>
+        </Reveal>
+      </div>
+      <div className="mt-10">
+        <Row items={REVIEWS} label={f.example} />
+        <Row items={[...REVIEWS].reverse()} reverse label={f.example} />
+      </div>
+      <div className="mx-auto mt-8 max-w-6xl px-4 text-center md:px-8">
+        {DEMO_REVIEWS && <p className="mb-4 text-xs text-[#8a7a58]">{f.demo}</p>}
+        <a href={mapsReviews} target="_blank" rel="noopener noreferrer" className="btn btn-primary">{f.google}</a>
+      </div>
+    </section>
+  );
+}
+3.3 Onde usar
+
+No App.tsx, insere <Feedbacks /> entre <About /> e <InstagramSection />:
+
+tsx
+<About />
+<Feedbacks />
+<InstagramSection />
+
+Não acrescentes link novo ao menu.
+
+ALTERAÇÃO 4 — Verificação final (não mudes mais nada)
+O título do Hero mudou nos 4 idiomas e o subtítulo ficou igual.
+Em "Serviços": a grelha antiga desapareceu e o FoodShowcase aparece; cada separador toca a sua animação; muda sozinho a cada 6,5s só com a secção visível; para ao tocar; desliza com o dedo; toca na ilustração para repetir; os textos mudam com o idioma.
+Se uma foto do FoodShowcase não existir, o círculo desaparece sem erro.
+"Feedbacks": duas faixas em sentidos opostos, sem saltos, pausam ao tocar; etiqueta "Exemplo" visível; aviso por baixo; o botão abre o Google Maps.
+Tudo continua fluido a 360px (sem scroll horizontal, sem quebras de frames). Sem erros na consola. O resto do site está exatamente igual.
+
+=== FIM ===

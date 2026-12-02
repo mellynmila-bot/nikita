@@ -32,14 +32,6 @@ export function MapSection() {
             <a className="btn btn-primary" href={routes.google} target="_blank" rel="noopener noreferrer">
               <Navigation size={18} /> {t.map.google}
             </a>
-            <div className="grid grid-cols-2 gap-3">
-              <a className="btn btn-ghost" href={routes.waze} target="_blank" rel="noopener noreferrer">
-                {t.map.waze}
-              </a>
-              <a className="btn btn-ghost" href={routes.apple} target="_blank" rel="noopener noreferrer">
-                {t.map.apple}
-              </a>
-            </div>
             <a className="btn btn-ghost" href={`tel:${SITE.phoneTel}`}>
               <Phone size={18} /> {t.map.call} {SITE.phoneDisplay}
             </a>
