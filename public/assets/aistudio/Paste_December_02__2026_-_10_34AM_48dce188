@@ -1,0 +1,1455 @@
+PRD + PROMPT MESTRE — Site do Niquita Coffee Shop (Funchal, Madeira)
+
+Como usar: abre o Google AI Studio (Build), anexa as fotos do restaurante (renomeadas como na tabela da secção 3) e cola TUDO o que está entre === COLAR NO AI STUDIO === e === FIM === numa única mensagem. Antes de colar, confirma os pontos da secção 2 ("Confirmar com o dono").
+
+1. O QUE EU ANALISEI
+O restaurante (Instagram + fotos do Google)
+Niquita Coffee Shop · "Café · Hamburgueria · Bistró" · Funchal.
+Morada: Edf. Jardim Fórum Plaza, R. do Vale da Ajuda 46, 9000-116 Funchal, Madeira.
+Horário: Seg–Sex 9h–22h · Sáb–Dom 10h–23h.
+Contacto (bio): wa.me/+351291654736 · Instagram @niquitacoffeeshop.pt (398 posts, ~2,8 mil seguidores).
+Destaques do Instagram: Pepitos · Burgers · Bolos · Café · Smoothie.
+Visual real do espaço: fachada preta com letras amarelo-mostarda, mesas e bancadas de madeira clara, parede de tijolo, plantas, cadeiras amarelas, luzes de lâmpadas penduradas, quadros de menu estilo giz/quadro preto. Logótipo: círculo preto com "N" amarelo.
+O que a comida mostra: hambúrgueres, pepitos, cachorros com queijo e bacon, panquecas com gelado e chocolate, pequeno-almoço (panquecas, ovos mexidos, bacon), cheesecake de Oreo, bolos de vitrine, batido de chocolate, café gelado em frasco, e uma ementa vegana completa (empanada, arepa, prego, nuggets, cachapa, pepito…). O vegano é um diferencial forte e vai ter destaque.
+Pontos fracos para o site resolver: não tem site; fotos do Instagram são de telemóvel (boas, mas simples); a informação (horário, ementa, morada) está espalhada.
+As tuas referências (4 vídeos + 2 imagens)
+Referência	O que eu tirei dela para o Niquita
+Smoothies (ui/ux rusty)	Hero com forma orgânica (blob) e tema que muda de cor conforme o prato escolhido; círculos de seleção do prato; elementos a flutuar. → Hero do Niquita troca entre Hambúrgueres / Pequeno-almoço / Bolos / Smoothies, mudando cor, forma e foto.
+Spylt	Tipografia gigante e condensada, faixas de texto em movimento (marquee) que reagem ao scroll, secções que mudam de cor em blocos, cartões inclinados, menu em ecrã inteiro. → Faixas "CAFÉ · BURGERS · BOLOS · VEGANO" entre secções, com inclinação pela velocidade do scroll.
+Bora	Ritmo simples e divertido: faixa de benefícios, cartões de produto, reviews, contacto limpo. → Estrutura clara e leve para o fim da página.
+Burger do Kutuzova (animação no scroll)	Vídeo do hambúrguer a montar-se camada a camada ao fazer scroll (vídeo → frames → canvas). → Hero "wow" opcional (Fase 2): hambúrguer do Niquita a montar-se no scroll. Já deixo o código e o prompt para gerar o vídeo.
+Slides BUBO (verde + natureza)	Verde profundo, formas orgânicas, folhas e fotografia recortada a "invadir" o layout. → Verdes + folhas decorativas, em harmonia com as plantas reais do espaço.
+Decisões de design (o que eu melhorei)
+Paleta "Madeira + Verde + Mostarda", tirada do próprio espaço (madeira das mesas, plantas, amarelo do letreiro). Não usei dourado (isso é da Glow), nem preto puro: o preto da fachada aparece só em detalhes.
+Esqueleto melhorado (acrescentei ao que pediste): estado "Aberto agora" em tempo real, ementa com os favoritos + ementa vegana com preços, FAQ, barra fixa no telemóvel (Reservar · Como chegar · WhatsApp) e rodapé completo.
+Ementa em estilo quadro de giz, igual às ementas físicas do restaurante.
+Formulário "mensagem a formar-se": o cliente escolhe, vê a conversa de WhatsApp a construir-se em tempo real e envia.
+Idiomas no cabeçalho: PT · EN · DE · ES.
+SEO pensado para Google e IAs: dados estruturados, texto estático no HTML (as IAs nem sempre executam JavaScript), llms.txt, hreflang, FAQ.
+2. CONFIRMAR COM O DONO (antes de publicar)
+⚠️ O número +351 291 654 736 começa por 291, que é indicativo de rede fixa da Madeira. O WhatsApp normalmente não funciona em números fixos. Confirma se existe um WhatsApp (um telemóvel que comece por 9) e troca em SITE.whatsapp. Se não existir, o formulário pode abrir o e-mail ou mostrar "Ligar" em vez de WhatsApp.
+Preços e ementa: os preços da ementa vegana vêm de uma foto da ementa. Confirma-os. Os restantes pratos aparecem sem preço até receberes a ementa real.
+Fotos: várias das imagens que enviaste são capturas do Google/Instagram (algumas com setas e interface). Para o demo funcionam, mas para publicar pede ao dono as fotos originais e a autorização para usar o nome e as imagens.
+Esplanada: pelas fotos parece haver mesas no exterior. Confirma antes de afirmar.
+Frase entre aspas na secção "A casa" é uma frase de marca sugerida por mim. Troca por uma frase real do dono, se ele tiver.
+Domínio: [[dominio.pt]] (sugestão: niquitacoffee.pt ou niquita.pt, se estiver livre).
+Coordenadas GPS (opcional, melhora o SEO local): abre o local no Google Maps e copia latitude/longitude para SITE.geo.
+3. FOTOS: NOMES DOS FICHEIROS E ONDE ENTRAM
+
+Renomeia os ficheiros assim e anexa-os no AI Studio (ele coloca-os em /public/images/):
+
+Ficheiro	Foto	Onde entra
+fachada.jpg	Fachada com letreiro "NIQUITA coffee shop"	Hero (fundo de cartão), Sobre, Mapa, SEO (og:image)
+burger.jpg	Hambúrguer com queijo, milho e fiambre	Hero (tema Hambúrgueres), Serviços, Ementa
+pequeno-almoco.jpg	Panquecas + ovos mexidos + bacon + café gelado	Hero (tema Pequeno-almoço), Serviços
+interior.jpg	Interior com clientes, quadros de menu e tijolo	Sobre, Galeria
+ementa-vegana.jpg	Página "Vegano" da ementa	Secção Vegana (só como imagem de apoio)
+bolo-oreo.jpg	Cheesecake de Oreo	Hero (tema Bolos), Serviços
+batido-chocolate.jpg	Batido de chocolate em taça	Hero (tema Smoothies), Serviços
+ig-1.jpg … ig-6.jpg	Fotos da grelha do Instagram (panquecas com gelado, vitrine de bolos, pepito com queijo ralado, hambúrguer com batatas, cachorro com bacon, cheesecake)	Secção Instagram e Galeria
+logo-n.png	Logótipo "N" amarelo em círculo preto (cortar do perfil)	Cabeçalho, preloader, favicon
+
+=== COLAR NO AI STUDIO ===
+
+PAPEL
+
+És um designer-programador sénior (React + TypeScript + Tailwind + motion/react). Constrói um site institucional de uma página, premium e animado, para o Niquita Coffee Shop (café, hamburgueria e bistrô no Funchal, Madeira). Objetivo comercial: o site tem de gerar reservas e pedidos por WhatsApp, ser fácil de encontrar no Google e nas IAs e impressionar logo à primeira vista, no telemóvel e no computador.
+
+REGRAS GERAIS
+Idioma principal: português de Portugal (tratamento por "tu"). Seletor de idioma no cabeçalho: PT · EN · DE · ES. Toda a interface e conteúdo mudam com o idioma (dicionário abaixo).
+Mobile-first (360px em diante). 70% dos visitantes virão do telemóvel (turistas e locais).
+Animações a 60fps: animar só transform e opacity; will-change só onde necessário; usar 100svh (não 100vh) em ecrãs mobile; respeitar prefers-reduced-motion.
+Nada de lorem ipsum. Nada de estatísticas ou avaliações inventadas.
+Todas as informações do negócio vêm do ficheiro site.config.ts (fácil de editar).
+Imagens: usar as fotos anexadas em /images/ (nomes na tabela abaixo), com loading="lazy" (exceto hero), decoding="async", object-fit: cover, alt descritivo. Se faltar uma imagem, mostrar um placeholder elegante (gradiente madeira + "N").
+Stack: React, TypeScript, Tailwind, motion/react, lucide-react. Sem bibliotecas pesadas extra.
+IDENTIDADE VISUAL — "Madeira, verde e mostarda"
+
+Inspirada no espaço real: letreiro amarelo-mostarda, mesas de madeira clara, plantas, tijolo, cadeiras amarelas e ementas em quadro de giz.
+
+Cores
+
+--forest:#1F3A2B   (verde-floresta, fundo principal escuro)
+--moss:#2F5B3E     (verde musgo)
+--sage:#A9BFA0     (verde-salva, detalhes suaves)
+--oak:#B9803F      (madeira clara)
+--walnut:#4A3220   (madeira escura)
+--cream:#F6EEDC    (creme, texto sobre escuro e fundos claros)
+--paper:#FBF7EC    (papel, fundos claros)
+--mustard:#F5B400  (amarelo do letreiro, cor de ação/destaque)
+--mustard-deep:#C98F00
+--brick:#8A3F2A    (tijolo, usar muito pouco)
+--charcoal:#171612 (quase preto da fachada, detalhes)
+
+Tipografia: títulos em Bricolage Grotesque (700–800, expressiva, usar também em maiúsculas gigantes para as faixas) e texto em DM Sans. Títulos grandes e confiantes; muito espaço.
+Formas: blobs orgânicos, cantos muito arredondados (24–40px), folhas decorativas (monstera/folha simples em SVG), textura subtil de madeira (linhas verticais) e painel estilo quadro de giz na ementa.
+Botões: primário mostarda com texto --charcoal, cantos totalmente arredondados, sombra suave e micro-animação no toque (whileTap={{scale:.97}}).
+
+ORDEM DAS SECÇÕES
+Preloader curto (logótipo "N" a desenhar-se + vapor de café), máx. 1.4s, com sessionStorage para só aparecer 1 vez.
+Cabeçalho fixo: logo, links, seletor de idioma, botão "Reservar". Em mobile: menu em ecrã inteiro com animação.
+Hero (título + subtítulo + cartões de localização + animação de pratos)
+Faixa em movimento (marquee)
+Serviços
+Ementa (favoritos + vegano em quadro de giz)
+Galeria
+A casa (sobre + frase entre aspas)
+Instagram
+Mapa e como chegar
+Reservar (formulário → mensagem WhatsApp em tempo real)
+FAQ
+Rodapé + barra fixa mobile + botão flutuante de WhatsApp
+CONFIGURAÇÃO — site.config.ts
+ts
+export const SITE = {
+  name: "Niquita Coffee Shop",
+  short: "Niquita",
+  domain: "https://[[dominio.pt]]",
+  address: {
+    street: "R. do Vale da Ajuda 46, Edf. Jardim Fórum Plaza",
+    postalCode: "9000-116",
+    city: "Funchal",
+    region: "Madeira",
+    country: "PT",
+  },
+  geo: null as null | { lat: number; lng: number }, // [[preencher com coordenadas do Google Maps]]
+  phoneDisplay: "+351 291 654 736",
+  phoneTel: "+351291654736",
+  whatsapp: "351291654736", // ⚠️ CONFIRMAR: 291 é número fixo. Trocar por WhatsApp real (9xx).
+  instagram: "niquitacoffeeshop.pt",
+  instagramUrl: "https://www.instagram.com/niquitacoffeeshop.pt/",
+  instagramStats: { posts: "398", followers: "2,8 mil" }, // [[atualizar antes de publicar]]
+  reelUrl: "" as string, // [[colar link de um Reel, ex: https://www.instagram.com/reel/XXXX/]]
+  hours: {
+    weekdays: { open: "09:00", close: "22:00" }, // Seg–Sex
+    weekend: { open: "10:00", close: "23:00" }, // Sáb–Dom
+  },
+  tz: "Atlantic/Madeira",
+  mapsQuery: "Niquita Coffee Shop, R. do Vale da Ajuda 46, 9000-116 Funchal, Madeira",
+};
+
+export const waLink = (text = "") =>
+  `https://wa.me/${SITE.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
+export const mapsEmbed = `https://maps.google.com/maps?q=${encodeURIComponent(SITE.mapsQuery)}&t=&z=17&ie=UTF8&iwloc=&output=embed`;
+export const routes = {
+  google: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(SITE.mapsQuery)}`,
+  waze: `https://waze.com/ul?q=${encodeURIComponent(SITE.mapsQuery)}&navigate=yes`,
+  apple: `https://maps.apple.com/?daddr=${encodeURIComponent(SITE.mapsQuery)}`,
+};
+export const IMAGES = {
+  fachada: "/images/fachada.jpg",
+  burger: "/images/burger.jpg",
+  breakfast: "/images/pequeno-almoco.jpg",
+  interior: "/images/interior.jpg",
+  cake: "/images/bolo-oreo.jpg",
+  smoothie: "/images/batido-chocolate.jpg",
+  ig: [1, 2, 3, 4, 5, 6].map((n) => `/images/ig-${n}.jpg`),
+};
+ts
+// openStatus.ts — "Aberto agora" em tempo real, no fuso da Madeira
+import { SITE } from "./site.config";
+const toMin = (s: string) => { const [h, m] = s.split(":").map(Number); return h * 60 + m; };
+const WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+export function hoursFor(weekdayIdx: number) {
+  return weekdayIdx === 0 || weekdayIdx === 6 ? SITE.hours.weekend : SITE.hours.weekdays;
+}
+export function getOpenStatus(now = new Date()) {
+  const parts = new Intl.DateTimeFormat("en-GB", { timeZone: SITE.tz, weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(now);
+  const wdName = parts.find((p) => p.type === "weekday")!.value.slice(0, 3);
+  const wd = WD.indexOf(wdName);
+  const cur = (Number(parts.find((p) => p.type === "hour")!.value) % 24) * 60 + Number(parts.find((p) => p.type === "minute")!.value);
+  const today = hoursFor(wd);
+  if (cur >= toMin(today.open) && cur < toMin(today.close)) return { isOpen: true, time: today.close };
+  if (cur < toMin(today.open)) return { isOpen: false, time: today.open };
+  return { isOpen: false, time: hoursFor((wd + 1) % 7).open };
+}
+i18n — DICIONÁRIO (PT · EN · DE · ES)
+
+Idioma lido do caminho (/, /en, /de, /es), com history.pushState ao trocar, document.documentElement.lang atualizado e título/descrição da página atualizados por idioma. Guardar a escolha em localStorage dentro de try/catch.
+
+tsx
+// i18n.tsx
+import { createContext, useContext, useEffect, useState, ReactNode } from "react";
+
+export type Lang = "pt" | "en" | "de" | "es";
+export const LANGS: Lang[] = ["pt", "en", "de", "es"];
+const fromPath = (): Lang => {
+  const seg = window.location.pathname.split("/")[1] as Lang;
+  return LANGS.includes(seg) ? seg : "pt";
+};
+
+const Ctx = createContext<{ lang: Lang; setLang: (l: Lang) => void; t: (typeof T)["pt"] }>(null as any);
+export const useT = () => useContext(Ctx);
+
+export function LangProvider({ children }: { children: ReactNode }) {
+  const [lang, setLangState] = useState<Lang>(fromPath());
+  const setLang = (l: Lang) => {
+    setLangState(l);
+    window.history.pushState({}, "", l === "pt" ? "/" : `/${l}`);
+    try { localStorage.setItem("lang", l); } catch {}
+  };
+  useEffect(() => {
+    document.documentElement.lang = lang === "pt" ? "pt-PT" : lang;
+    document.title = T[lang].meta.title;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", T[lang].meta.desc);
+  }, [lang]);
+  useEffect(() => {
+    const onPop = () => setLangState(fromPath());
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
+  return <Ctx.Provider value={{ lang, setLang, t: T[lang] }}>{children}</Ctx.Provider>;
+}
+
+export const T = {
+  pt: {
+    meta: { title: "Niquita Coffee Shop | Café, hambúrgueres e bolos no Funchal", desc: "Café, pequeno-almoço, hambúrgueres, pepitos, bolos e opções veganas no Funchal, Madeira. Aberto todos os dias. Reserva por WhatsApp." },
+    nav: { menu: "Ementa", services: "Serviços", gallery: "Galeria", about: "A casa", instagram: "Instagram", find: "Como chegar", book: "Reservar" },
+    status: { open: "Aberto agora", closed: "Fechado agora", until: "até às", opensAt: "abre às" },
+    hero: { eyebrow: "Funchal · Madeira", title: "O sítio onde o teu dia no Funchal sabe melhor.", sub: "Café, pequeno-almoço, hambúrgueres, pepitos, bolos e smoothies, num espaço acolhedor de madeira e plantas. Aberto todos os dias.", book: "Reservar mesa", menu: "Ver ementa", scroll: "Desliza" },
+    themes: { burgers: "Hambúrgueres", breakfast: "Pequeno-almoço", cakes: "Bolos", smoothies: "Smoothies" },
+    cards: { where: "Onde estamos", whereText: "R. do Vale da Ajuda 46, Funchal", hours: "Horário", week: "Seg–Sex 9h–22h", weekend: "Sáb–Dom 10h–23h", book: "Reservas e pedidos", bookText: "Fala connosco no WhatsApp" },
+    marquee: ["Café", "Burgers", "Pepitos", "Bolos", "Smoothies", "Vegano"],
+    services: { eyebrow: "O que te espera", title: "Uma casa, muitas vontades.", sub: "Da primeira bica ao último bocado de bolo.",
+      items: [
+        { k: "breakfast", t: "Pequeno-almoço & café", d: "Panquecas, ovos mexidos com bacon, tostas e café para começar o dia como deve ser." },
+        { k: "burgers", t: "Hambúrgueres & pepitos", d: "Hambúrgueres bem recheados, pepitos e cachorros com queijo e bacon para quem chega com fome." },
+        { k: "cakes", t: "Bolos & sobremesas", d: "Cheesecakes, bolos e doces na vitrine. Escolhe com os olhos." },
+        { k: "smoothies", t: "Smoothies & batidos", d: "Batidos e smoothies gelados, com chocolate, fruta e natas." },
+        { k: "vegan", t: "Opções veganas", d: "Empanada, arepa, prego, nuggets e prato vegano. Ninguém fica de fora da mesa." },
+      ] },
+    menu: { eyebrow: "Ementa", title: "O que toda a gente pede.", sub: "Alguns favoritos da casa. A ementa completa está no restaurante.", favs: "Favoritos", vegan: "Vegano", veganTitle: "Ementa vegana", veganNote: "Preços indicativos. Confirma no restaurante.", extra: "Extra",
+      favItems: ["Hambúrguer", "Panquecas com gelado e chocolate", "Cheesecake de Oreo", "Batido de chocolate", "Pepito", "Cachorro com queijo e bacon"] },
+    gallery: { eyebrow: "Galeria", title: "Já tens fome?", sub: "Pratos, bolos e o ambiente da casa." },
+    about: { eyebrow: "A casa", title: "Feito para ficares mais um bocadinho.",
+      p1: "O Niquita Coffee Shop é um café, hamburgueria e bistrô no Funchal, onde a madeira, as plantas e as cadeiras amarelas te fazem sentir em casa. Vens por um café e acabas por ficar para o bolo.",
+      p2: "Aqui cabe tudo: o pequeno-almoço de quem vai trabalhar, o hambúrguer da pausa, a sobremesa da tarde e as opções veganas para quem as procura.",
+      quote: "Chega como cliente. Sai como da casa.", by: "A equipa do Niquita" },
+    ig: { eyebrow: "Instagram", title: "Segue-nos e vê o que está a sair da cozinha.", sub: "Pratos novos, bolos do dia e o ambiente da casa.", follow: "Seguir no Instagram", posts: "publicações", followers: "seguidores", reel: "Ver no Instagram" },
+    map: { eyebrow: "Como chegar", title: "Estamos no Funchal. Vem ter connosco.", sub: "R. do Vale da Ajuda 46, Edf. Jardim Fórum Plaza, 9000-116 Funchal.", google: "Google Maps", waze: "Waze", apple: "Apple Maps", call: "Ligar" },
+    form: { eyebrow: "Reservar", title: "Reserva em 30 segundos.", sub: "Escolhe o que queres, vê a mensagem a formar-se e envia por WhatsApp. Sem registos.",
+      type: "O que queres fazer?", types: ["Reservar mesa", "Fazer um pedido", "Encomendar um bolo", "Tirar uma dúvida"],
+      name: "O teu nome", people: "Pessoas", date: "Data", time: "Hora", pick: "Escolhe", where: "Onde preferes?", wheres: ["Indiferente", "Interior", "Esplanada"], vegan: "Preciso de opção vegana", notes: "Notas (opcional)",
+      preview: "A tua mensagem", send: "Enviar por WhatsApp", note: "A mensagem é enviada em português para a equipa.", missing: "Preenche o nome para enviar." },
+    faq: { eyebrow: "Perguntas frequentes", title: "Tira as tuas dúvidas.",
+      items: [
+        { q: "Onde fica o Niquita Coffee Shop?", a: "Na R. do Vale da Ajuda 46, Edf. Jardim Fórum Plaza, 9000-116 Funchal, Madeira." },
+        { q: "Qual é o horário?", a: "De segunda a sexta, das 9h às 22h. Ao sábado e domingo, das 10h às 23h." },
+        { q: "Como posso reservar mesa?", a: "Usa o formulário desta página: a mensagem fica pronta e abre no WhatsApp. Também podes ligar." },
+        { q: "Têm opções veganas?", a: "Sim. Temos empanada, arepa, prego, nuggets, salada, cachapa, pepito, prato e sobremesa vegana." },
+        { q: "Posso encomendar um bolo?", a: "Escreve-nos por WhatsApp com a data e o tipo de bolo e confirmamos a disponibilidade." },
+        { q: "Há esplanada?", a: "[[confirmar com o dono]] Temos mesas no exterior, junto à entrada." },
+      ] },
+    footer: { rights: "Todos os direitos reservados.", made: "Site criado por Glow Sites" },
+    sticky: { book: "Reservar", route: "Como chegar", wa: "WhatsApp" },
+  },
+
+  en: {
+    meta: { title: "Niquita Coffee Shop | Coffee, burgers & cakes in Funchal", desc: "Coffee, breakfast, burgers, pepitos, cakes and vegan options in Funchal, Madeira. Open every day. Book via WhatsApp." },
+    nav: { menu: "Menu", services: "Services", gallery: "Gallery", about: "Our place", instagram: "Instagram", find: "Find us", book: "Book" },
+    status: { open: "Open now", closed: "Closed now", until: "until", opensAt: "opens at" },
+    hero: { eyebrow: "Funchal · Madeira", title: "The place where your day in Funchal tastes better.", sub: "Coffee, breakfast, burgers, pepitos, cakes and smoothies in a cosy space of wood and plants. Open every day.", book: "Book a table", menu: "See the menu", scroll: "Scroll" },
+    themes: { burgers: "Burgers", breakfast: "Breakfast", cakes: "Cakes", smoothies: "Smoothies" },
+    cards: { where: "Where we are", whereText: "R. do Vale da Ajuda 46, Funchal", hours: "Opening hours", week: "Mon–Fri 9am–10pm", weekend: "Sat–Sun 10am–11pm", book: "Bookings & orders", bookText: "Message us on WhatsApp" },
+    marquee: ["Coffee", "Burgers", "Pepitos", "Cakes", "Smoothies", "Vegan"],
+    services: { eyebrow: "What awaits you", title: "One place, many cravings.", sub: "From the first coffee to the last bite of cake.",
+      items: [
+        { k: "breakfast", t: "Breakfast & coffee", d: "Pancakes, scrambled eggs with bacon, toasts and coffee to start your day right." },
+        { k: "burgers", t: "Burgers & pepitos", d: "Generously filled burgers, pepitos and hot dogs with cheese and bacon for when you're hungry." },
+        { k: "cakes", t: "Cakes & desserts", d: "Cheesecakes, cakes and sweets in the display. Choose with your eyes." },
+        { k: "smoothies", t: "Smoothies & shakes", d: "Iced smoothies and shakes with chocolate, fruit and whipped cream." },
+        { k: "vegan", t: "Vegan options", d: "Empanada, arepa, prego, nuggets and a vegan plate. Everyone has a seat at the table." },
+      ] },
+    menu: { eyebrow: "Menu", title: "What everyone orders.", sub: "A few house favourites. The full menu is at the restaurant.", favs: "Favourites", vegan: "Vegan", veganTitle: "Vegan menu", veganNote: "Indicative prices. Please confirm at the restaurant.", extra: "Extra",
+      favItems: ["Burger", "Pancakes with ice cream and chocolate", "Oreo cheesecake", "Chocolate shake", "Pepito", "Hot dog with cheese and bacon"] },
+    gallery: { eyebrow: "Gallery", title: "Hungry yet?", sub: "Dishes, cakes and the atmosphere of the place." },
+    about: { eyebrow: "Our place", title: "Made for staying a little longer.",
+      p1: "Niquita Coffee Shop is a café, burger place and bistro in Funchal, where wood, plants and yellow chairs make you feel at home. You come for a coffee and end up staying for the cake.",
+      p2: "There is something for everyone: a workday breakfast, a burger on your break, an afternoon dessert and vegan options for those who look for them.",
+      quote: "Arrive as a guest. Leave like family.", by: "The Niquita team" },
+    ig: { eyebrow: "Instagram", title: "Follow us and see what's coming out of the kitchen.", sub: "New dishes, cakes of the day and the atmosphere of the place.", follow: "Follow on Instagram", posts: "posts", followers: "followers", reel: "Watch on Instagram" },
+    map: { eyebrow: "Find us", title: "We're in Funchal. Come and see us.", sub: "R. do Vale da Ajuda 46, Edf. Jardim Fórum Plaza, 9000-116 Funchal.", google: "Google Maps", waze: "Waze", apple: "Apple Maps", call: "Call" },
+    form: { eyebrow: "Book", title: "Book in 30 seconds.", sub: "Pick what you want, watch the message take shape and send it on WhatsApp. No sign-up.",
+      type: "What would you like to do?", types: ["Book a table", "Place an order", "Order a cake", "Ask a question"],
+      name: "Your name", people: "People", date: "Date", time: "Time", pick: "Select", where: "Where do you prefer?", wheres: ["No preference", "Inside", "Terrace"], vegan: "I need a vegan option", notes: "Notes (optional)",
+      preview: "Your message", send: "Send on WhatsApp", note: "The message is sent in Portuguese to our team.", missing: "Please enter your name to send." },
+    faq: { eyebrow: "FAQ", title: "Your questions, answered.",
+      items: [
+        { q: "Where is Niquita Coffee Shop?", a: "At R. do Vale da Ajuda 46, Edf. Jardim Fórum Plaza, 9000-116 Funchal, Madeira." },
+        { q: "What are the opening hours?", a: "Monday to Friday 9am to 10pm. Saturday and Sunday 10am to 11pm." },
+        { q: "How can I book a table?", a: "Use the form on this page: your message is prepared and opens in WhatsApp. You can also call us." },
+        { q: "Do you have vegan options?", a: "Yes. We have empanada, arepa, prego, nuggets, salad, cachapa, pepito, a plate and a vegan dessert." },
+        { q: "Can I order a cake?", a: "Message us on WhatsApp with the date and the type of cake and we'll confirm availability." },
+        { q: "Is there a terrace?", a: "[[confirm with the owner]] We have outdoor tables by the entrance." },
+      ] },
+    footer: { rights: "All rights reserved.", made: "Website by Glow Sites" },
+    sticky: { book: "Book", route: "Directions", wa: "WhatsApp" },
+  },
+
+  de: {
+    meta: { title: "Niquita Coffee Shop | Kaffee, Burger & Kuchen in Funchal", desc: "Kaffee, Frühstück, Burger, Pepitos, Kuchen und vegane Optionen in Funchal, Madeira. Täglich geöffnet. Reservierung per WhatsApp." },
+    nav: { menu: "Speisekarte", services: "Angebot", gallery: "Galerie", about: "Unser Haus", instagram: "Instagram", find: "Anfahrt", book: "Reservieren" },
+    status: { open: "Jetzt geöffnet", closed: "Jetzt geschlossen", until: "bis", opensAt: "öffnet um" },
+    hero: { eyebrow: "Funchal · Madeira", title: "Hier schmeckt dein Tag in Funchal einfach besser.", sub: "Kaffee, Frühstück, Burger, Pepitos, Kuchen und Smoothies in gemütlichem Ambiente aus Holz und Pflanzen. Täglich geöffnet.", book: "Tisch reservieren", menu: "Speisekarte ansehen", scroll: "Scrollen" },
+    themes: { burgers: "Burger", breakfast: "Frühstück", cakes: "Kuchen", smoothies: "Smoothies" },
+    cards: { where: "So finden Sie uns", whereText: "R. do Vale da Ajuda 46, Funchal", hours: "Öffnungszeiten", week: "Mo–Fr 9–22 Uhr", weekend: "Sa–So 10–23 Uhr", book: "Reservierung & Bestellung", bookText: "Schreiben Sie uns per WhatsApp" },
+    marquee: ["Kaffee", "Burger", "Pepitos", "Kuchen", "Smoothies", "Vegan"],
+    services: { eyebrow: "Das erwartet dich", title: "Ein Haus, viele Gelüste.", sub: "Vom ersten Kaffee bis zum letzten Bissen Kuchen.",
+      items: [
+        { k: "breakfast", t: "Frühstück & Kaffee", d: "Pancakes, Rührei mit Speck, Toasts und Kaffee für einen guten Start in den Tag." },
+        { k: "burgers", t: "Burger & Pepitos", d: "Reichlich belegte Burger, Pepitos und Hot Dogs mit Käse und Speck für den großen Hunger." },
+        { k: "cakes", t: "Kuchen & Desserts", d: "Cheesecakes, Kuchen und Süßes in der Vitrine. Such dir etwas mit den Augen aus." },
+        { k: "smoothies", t: "Smoothies & Shakes", d: "Eiskalte Smoothies und Shakes mit Schokolade, Früchten und Sahne." },
+        { k: "vegan", t: "Vegane Optionen", d: "Empanada, Arepa, Prego, Nuggets und ein veganer Teller. Bei uns hat jeder einen Platz am Tisch." },
+      ] },
+    menu: { eyebrow: "Speisekarte", title: "Was alle bestellen.", sub: "Einige Favoriten des Hauses. Die komplette Karte gibt es im Restaurant.", favs: "Favoriten", vegan: "Vegan", veganTitle: "Vegane Karte", veganNote: "Richtpreise. Bitte vor Ort bestätigen.", extra: "Extra",
+      favItems: ["Burger", "Pancakes mit Eis und Schokolade", "Oreo-Cheesecake", "Schokoladen-Shake", "Pepito", "Hot Dog mit Käse und Speck"] },
+    gallery: { eyebrow: "Galerie", title: "Schon Hunger?", sub: "Gerichte, Kuchen und die Atmosphäre des Hauses." },
+    about: { eyebrow: "Unser Haus", title: "Gemacht, um noch ein bisschen zu bleiben.",
+      p1: "Das Niquita Coffee Shop ist Café, Burger-Restaurant und Bistro in Funchal. Holz, Pflanzen und gelbe Stühle lassen dich sofort wohlfühlen. Du kommst für einen Kaffee und bleibst für den Kuchen.",
+      p2: "Hier ist für jeden etwas dabei: das Frühstück vor der Arbeit, der Burger in der Pause, das Dessert am Nachmittag und vegane Optionen für alle, die sie suchen.",
+      quote: "Komm als Gast. Geh wie ein Freund.", by: "Das Niquita-Team" },
+    ig: { eyebrow: "Instagram", title: "Folge uns und sieh, was aus der Küche kommt.", sub: "Neue Gerichte, Kuchen des Tages und die Atmosphäre des Hauses.", follow: "Auf Instagram folgen", posts: "Beiträge", followers: "Follower", reel: "Auf Instagram ansehen" },
+    map: { eyebrow: "Anfahrt", title: "Wir sind in Funchal. Komm vorbei.", sub: "R. do Vale da Ajuda 46, Edf. Jardim Fórum Plaza, 9000-116 Funchal.", google: "Google Maps", waze: "Waze", apple: "Apple Maps", call: "Anrufen" },
+    form: { eyebrow: "Reservieren", title: "Reservieren in 30 Sekunden.", sub: "Wähle aus, sieh zu, wie die Nachricht entsteht, und sende sie per WhatsApp. Ohne Anmeldung.",
+      type: "Was möchtest du tun?", types: ["Tisch reservieren", "Bestellung aufgeben", "Kuchen bestellen", "Frage stellen"],
+      name: "Dein Name", people: "Personen", date: "Datum", time: "Uhrzeit", pick: "Auswählen", where: "Wo möchtest du sitzen?", wheres: ["Egal", "Drinnen", "Terrasse"], vegan: "Ich brauche eine vegane Option", notes: "Anmerkungen (optional)",
+      preview: "Deine Nachricht", send: "Per WhatsApp senden", note: "Die Nachricht wird auf Portugiesisch an unser Team gesendet.", missing: "Bitte gib deinen Namen ein." },
+    faq: { eyebrow: "FAQ", title: "Deine Fragen, unsere Antworten.",
+      items: [
+        { q: "Wo befindet sich das Niquita Coffee Shop?", a: "In der R. do Vale da Ajuda 46, Edf. Jardim Fórum Plaza, 9000-116 Funchal, Madeira." },
+        { q: "Wie sind die Öffnungszeiten?", a: "Montag bis Freitag 9 bis 22 Uhr. Samstag und Sonntag 10 bis 23 Uhr." },
+        { q: "Wie kann ich einen Tisch reservieren?", a: "Nutze das Formular auf dieser Seite: Die Nachricht wird vorbereitet und öffnet sich in WhatsApp. Du kannst auch anrufen." },
+        { q: "Gibt es vegane Optionen?", a: "Ja. Wir haben Empanada, Arepa, Prego, Nuggets, Salat, Cachapa, Pepito, einen Teller und ein veganes Dessert." },
+        { q: "Kann ich einen Kuchen bestellen?", a: "Schreib uns per WhatsApp mit Datum und Kuchenart, wir bestätigen die Verfügbarkeit." },
+        { q: "Gibt es eine Terrasse?", a: "[[mit dem Inhaber bestätigen]] Wir haben Tische im Freien am Eingang." },
+      ] },
+    footer: { rights: "Alle Rechte vorbehalten.", made: "Website von Glow Sites" },
+    sticky: { book: "Reservieren", route: "Anfahrt", wa: "WhatsApp" },
+  },
+
+  es: {
+    meta: { title: "Niquita Coffee Shop | Café, hamburguesas y tartas en Funchal", desc: "Café, desayunos, hamburguesas, pepitos, tartas y opciones veganas en Funchal, Madeira. Abierto todos los días. Reserva por WhatsApp." },
+    nav: { menu: "Carta", services: "Servicios", gallery: "Galería", about: "La casa", instagram: "Instagram", find: "Cómo llegar", book: "Reservar" },
+    status: { open: "Abierto ahora", closed: "Cerrado ahora", until: "hasta las", opensAt: "abre a las" },
+    hero: { eyebrow: "Funchal · Madeira", title: "El lugar donde tu día en Funchal sabe mejor.", sub: "Café, desayunos, hamburguesas, pepitos, tartas y smoothies en un espacio acogedor de madera y plantas. Abierto todos los días.", book: "Reservar mesa", menu: "Ver la carta", scroll: "Desliza" },
+    themes: { burgers: "Hamburguesas", breakfast: "Desayunos", cakes: "Tartas", smoothies: "Smoothies" },
+    cards: { where: "Dónde estamos", whereText: "R. do Vale da Ajuda 46, Funchal", hours: "Horario", week: "Lun–Vie 9h–22h", weekend: "Sáb–Dom 10h–23h", book: "Reservas y pedidos", bookText: "Escríbenos por WhatsApp" },
+    marquee: ["Café", "Burgers", "Pepitos", "Tartas", "Smoothies", "Vegano"],
+    services: { eyebrow: "Lo que te espera", title: "Una casa, muchos antojos.", sub: "Del primer café al último bocado de tarta.",
+      items: [
+        { k: "breakfast", t: "Desayunos y café", d: "Tortitas, huevos revueltos con bacon, tostadas y café para empezar el día como se debe." },
+        { k: "burgers", t: "Hamburguesas y pepitos", d: "Hamburguesas bien rellenas, pepitos y perritos con queso y bacon para cuando llegas con hambre." },
+        { k: "cakes", t: "Tartas y postres", d: "Cheesecakes, tartas y dulces en la vitrina. Elige con los ojos." },
+        { k: "smoothies", t: "Smoothies y batidos", d: "Smoothies y batidos helados, con chocolate, fruta y nata." },
+        { k: "vegan", t: "Opciones veganas", d: "Empanada, arepa, prego, nuggets y plato vegano. Nadie se queda fuera de la mesa." },
+      ] },
+    menu: { eyebrow: "Carta", title: "Lo que todos piden.", sub: "Algunos favoritos de la casa. La carta completa está en el local.", favs: "Favoritos", vegan: "Vegano", veganTitle: "Carta vegana", veganNote: "Precios orientativos. Confírmalos en el local.", extra: "Extra",
+      favItems: ["Hamburguesa", "Tortitas con helado y chocolate", "Cheesecake de Oreo", "Batido de chocolate", "Pepito", "Perrito con queso y bacon"] },
+    gallery: { eyebrow: "Galería", title: "¿Ya tienes hambre?", sub: "Platos, tartas y el ambiente de la casa." },
+    about: { eyebrow: "La casa", title: "Hecho para quedarte un ratito más.",
+      p1: "Niquita Coffee Shop es un café, hamburguesería y bistró en Funchal, donde la madera, las plantas y las sillas amarillas te hacen sentir como en casa. Vienes por un café y te quedas por la tarta.",
+      p2: "Aquí cabe de todo: el desayuno de quien va a trabajar, la hamburguesa de la pausa, el postre de la tarde y opciones veganas para quien las busca.",
+      quote: "Llega como cliente. Sal como de la casa.", by: "El equipo de Niquita" },
+    ig: { eyebrow: "Instagram", title: "Síguenos y mira lo que sale de la cocina.", sub: "Platos nuevos, tartas del día y el ambiente de la casa.", follow: "Seguir en Instagram", posts: "publicaciones", followers: "seguidores", reel: "Ver en Instagram" },
+    map: { eyebrow: "Cómo llegar", title: "Estamos en Funchal. Ven a vernos.", sub: "R. do Vale da Ajuda 46, Edf. Jardim Fórum Plaza, 9000-116 Funchal.", google: "Google Maps", waze: "Waze", apple: "Apple Maps", call: "Llamar" },
+    form: { eyebrow: "Reservar", title: "Reserva en 30 segundos.", sub: "Elige lo que quieres, mira cómo se forma el mensaje y envíalo por WhatsApp. Sin registros.",
+      type: "¿Qué quieres hacer?", types: ["Reservar mesa", "Hacer un pedido", "Encargar una tarta", "Hacer una pregunta"],
+      name: "Tu nombre", people: "Personas", date: "Fecha", time: "Hora", pick: "Elige", where: "¿Dónde prefieres?", wheres: ["Indiferente", "Interior", "Terraza"], vegan: "Necesito opción vegana", notes: "Notas (opcional)",
+      preview: "Tu mensaje", send: "Enviar por WhatsApp", note: "El mensaje se envía en portugués al equipo.", missing: "Escribe tu nombre para enviar." },
+    faq: { eyebrow: "Preguntas frecuentes", title: "Resuelve tus dudas.",
+      items: [
+        { q: "¿Dónde está Niquita Coffee Shop?", a: "En R. do Vale da Ajuda 46, Edf. Jardim Fórum Plaza, 9000-116 Funchal, Madeira." },
+        { q: "¿Cuál es el horario?", a: "De lunes a viernes de 9h a 22h. Sábado y domingo de 10h a 23h." },
+        { q: "¿Cómo puedo reservar mesa?", a: "Usa el formulario de esta página: el mensaje queda listo y se abre en WhatsApp. También puedes llamar." },
+        { q: "¿Tienen opciones veganas?", a: "Sí. Tenemos empanada, arepa, prego, nuggets, ensalada, cachapa, pepito, plato y postre vegano." },
+        { q: "¿Puedo encargar una tarta?", a: "Escríbenos por WhatsApp con la fecha y el tipo de tarta y confirmamos la disponibilidad." },
+        { q: "¿Hay terraza?", a: "[[confirmar con el dueño]] Tenemos mesas en el exterior, junto a la entrada." },
+      ] },
+    footer: { rights: "Todos los derechos reservados.", made: "Web creada por Glow Sites" },
+    sticky: { book: "Reservar", route: "Cómo llegar", wa: "WhatsApp" },
+  },
+} as const;
+
+Regra: se algum texto ficar com [[...]] (marcador por confirmar), não mostrar essa pergunta no site publicado até estar preenchida.
+
+CSS GLOBAL (index.css)
+css
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  --forest:#1F3A2B; --moss:#2F5B3E; --sage:#A9BFA0; --oak:#B9803F; --walnut:#4A3220;
+  --cream:#F6EEDC; --paper:#FBF7EC; --mustard:#F5B400; --mustard-deep:#C98F00; --brick:#8A3F2A; --charcoal:#171612;
+}
+html { scroll-behavior: smooth; }
+body { background: var(--paper); color: var(--charcoal); font-family: 'DM Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+.font-display { font-family: 'Bricolage Grotesque', 'DM Sans', sans-serif; letter-spacing: -0.02em; }
+
+/* Textura de madeira subtil */
+.wood {
+  background:
+    repeating-linear-gradient(92deg, rgba(0,0,0,.05) 0 2px, transparent 2px 11px),
+    linear-gradient(180deg, #C99357, #B9803F);
+}
+/* Quadro de giz */
+.chalk {
+  background:
+    radial-gradient(ellipse at 20% 10%, rgba(255,255,255,.06), transparent 60%),
+    linear-gradient(160deg, #1d2a22, #141c17);
+  border: 10px solid #8b5e34; border-radius: 28px;
+  box-shadow: inset 0 0 40px rgba(0,0,0,.55), 0 30px 60px -30px rgba(0,0,0,.6);
+}
+.chalk-text { color: #f4f1e6; text-shadow: 0 0 1px rgba(255,255,255,.4); }
+.chalk-line { border-bottom: 1.5px dashed rgba(244,241,230,.28); }
+
+/* Botões */
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:.55rem; border-radius:9999px; padding:.95rem 1.6rem; font-weight:700; transition: transform .25s ease, box-shadow .25s ease; min-height:48px; }
+.btn-primary { background: var(--mustard); color: var(--charcoal); box-shadow: 0 12px 28px -10px rgba(201,143,0,.7); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 18px 34px -12px rgba(201,143,0,.85); }
+.btn-ghost { border: 1.5px solid rgba(246,238,220,.55); color: var(--cream); }
+.btn-ghost:hover { background: rgba(246,238,220,.1); }
+
+/* Marquee gigante (Spylt) */
+.marquee-track { display:flex; width:max-content; animation: marquee 38s linear infinite; }
+.marquee-track.reverse { animation-direction: reverse; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* Vapor do café */
+@keyframes steam { 0% { transform: translateY(0) scaleX(1); opacity:0; } 30% { opacity:.7; } 100% { transform: translateY(-34px) scaleX(1.5); opacity:0; } }
+.steam { animation: steam 2.6s ease-in-out infinite; }
+
+/* Flutuar (folhas e decorações) */
+@keyframes floaty { 0%,100% { transform: translateY(0) rotate(var(--r,0deg)); } 50% { transform: translateY(-14px) rotate(calc(var(--r,0deg) + 4deg)); } }
+.floaty { animation: floaty 6s ease-in-out infinite; }
+
+.no-scrollbar::-webkit-scrollbar { display:none; } .no-scrollbar { scrollbar-width:none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; }
+}
+COMPONENTES — CÓDIGO
+Utilitários
+tsx
+// Reveal.tsx — entrada ao fazer scroll
+import { motion } from "motion/react";
+export const Reveal = ({ children, delay = 0, y = 28, className = "" }: { children: React.ReactNode; delay?: number; y?: number; className?: string }) => (
+  <motion.div className={className} initial={{ opacity: 0, y }} whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.75, delay, ease: [0.22, 1, 0.36, 1] }}>
+    {children}
+  </motion.div>
+);
+
+// SplitWords.tsx — título que entra palavra a palavra
+export function SplitWords({ text, className = "", delay = 0 }: { text: string; className?: string; delay?: number }) {
+  return (
+    <span className={className} aria-label={text}>
+      {text.split(" ").map((w, i) => (
+        <span key={i} className="inline-block overflow-hidden align-bottom" aria-hidden>
+          <motion.span className="inline-block pr-[0.25em]" initial={{ y: "110%" }} animate={{ y: 0 }}
+            transition={{ duration: 0.8, delay: delay + i * 0.06, ease: [0.22, 1, 0.36, 1] }}>{w}</motion.span>
+        </span>
+      ))}
+    </span>
+  );
+}
+
+// Leaf.tsx — folha decorativa
+export const Leaf = ({ className = "", style }: { className?: string; style?: React.CSSProperties }) => (
+  <svg viewBox="0 0 100 120" className={className} style={style} fill="currentColor" aria-hidden>
+    <path d="M50 118C20 96 6 64 14 30 22 10 40 2 50 2c10 0 28 8 36 28 8 34-6 66-36 88z" />
+    <path d="M50 14v100" stroke="rgba(0,0,0,.18)" strokeWidth="2" fill="none" />
+  </svg>
+);
+
+// OpenBadge.tsx — "Aberto agora"
+import { useEffect, useState } from "react";
+import { getOpenStatus } from "./openStatus";
+import { useT } from "./i18n";
+export function OpenBadge({ dark = false }: { dark?: boolean }) {
+  const { t } = useT();
+  const [s, setS] = useState(getOpenStatus());
+  useEffect(() => { const id = setInterval(() => setS(getOpenStatus()), 60000); return () => clearInterval(id); }, []);
+  return (
+    <span className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-bold ${dark ? "bg-white/10 text-cream" : "bg-[var(--forest)]/10 text-[var(--forest)]"}`}>
+      <span className={`h-2 w-2 rounded-full ${s.isOpen ? "bg-green-500 animate-pulse" : "bg-red-500"}`} />
+      {s.isOpen ? `${t.status.open} · ${t.status.until} ${s.time}` : `${t.status.closed} · ${t.status.opensAt} ${s.time}`}
+    </span>
+  );
+}
+Preloader (logótipo "N" a desenhar-se + vapor)
+tsx
+import { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
+export function Preloader() {
+  const [show, setShow] = useState(() => { try { return !sessionStorage.getItem("seen"); } catch { return true; } });
+  useEffect(() => {
+    if (!show) return;
+    const id = setTimeout(() => { setShow(false); try { sessionStorage.setItem("seen", "1"); } catch {} }, 1400);
+    return () => clearTimeout(id);
+  }, [show]);
+  return (
+    <AnimatePresence>
+      {show && (
+        <motion.div className="fixed inset-0 z-[100] grid place-items-center bg-[var(--forest)]" exit={{ y: "-100%" }} transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}>
+          <div className="relative">
+            <svg viewBox="0 0 80 80" className="h-24 w-24" fill="none" stroke="#F5B400" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="40" cy="40" r="34" strokeWidth="3" opacity=".4" />
+              <motion.path d="M26 56V24L54 56V24" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1, ease: "easeInOut" }} />
+            </svg>
+            {[0, 0.5, 1].map((d, i) => (
+              <span key={i} className="steam absolute -top-3 h-4 w-1 rounded-full bg-cream/70" style={{ left: 30 + i * 14, animationDelay: `${d}s` }} />
+            ))}
+          </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
+Cabeçalho (idiomas + menu mobile)
+tsx
+import { useState } from "react";
+import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "motion/react";
+import { Menu, X } from "lucide-react";
+import { useT, LANGS } from "./i18n";
+import { SITE, waLink } from "./site.config";
+
+export function Header() {
+  const { t, lang, setLang } = useT();
+  const [open, setOpen] = useState(false);
+  const [solid, setSolid] = useState(false);
+  const { scrollY } = useScroll();
+  useMotionValueEvent(scrollY, "change", (v) => setSolid(v > 40));
+  const links = [["ementa", t.nav.menu], ["servicos", t.nav.services], ["galeria", t.nav.gallery], ["casa", t.nav.about], ["mapa", t.nav.find]];
+  return (
+    <header className={`fixed inset-x-0 top-0 z-50 transition-all ${solid ? "bg-[var(--forest)]/90 backdrop-blur-md shadow-lg" : "bg-transparent"}`}>
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 md:px-8">
+        <a href="#inicio" className="flex items-center gap-2 text-cream" aria-label={SITE.name}>
+          <img src="/images/logo-n.png" alt="" className="h-9 w-9 rounded-full" />
+          <span className="font-display text-lg font-extrabold">Niquita</span>
+        </a>
+        <nav className="hidden items-center gap-7 text-sm font-semibold text-cream/90 md:flex">
+          {links.map(([id, label]) => <a key={id} href={`#${id}`} className="hover:text-[var(--mustard)]">{label}</a>)}
+        </nav>
+        <div className="flex items-center gap-2">
+          <div className="flex rounded-full bg-white/10 p-0.5 text-[11px] font-bold text-cream" role="group" aria-label="Language">
+            {LANGS.map((l) => (
+              <button key={l} onClick={() => setLang(l)} aria-pressed={lang === l}
+                className={`relative rounded-full px-2.5 py-1.5 uppercase ${lang === l ? "text-[var(--charcoal)]" : ""}`}>
+                {lang === l && <motion.span layoutId="langpill" className="absolute inset-0 -z-10 rounded-full bg-[var(--mustard)]" />}
+                {l}
+              </button>
+            ))}
+          </div>
+          <a href="#reservar" className="btn btn-primary hidden !min-h-0 !py-2 text-sm md:inline-flex">{t.nav.book}</a>
+          <button className="grid h-10 w-10 place-items-center text-cream md:hidden" onClick={() => setOpen(true)} aria-label="Menu"><Menu /></button>
+        </div>
+      </div>
+      <AnimatePresence>
+        {open && (
+          <motion.div className="fixed inset-0 z-[60] flex flex-col bg-[var(--forest)] p-6" initial={{ clipPath: "circle(0% at 90% 5%)" }} animate={{ clipPath: "circle(150% at 90% 5%)" }} exit={{ clipPath: "circle(0% at 90% 5%)" }} transition={{ duration: 0.6 }}>
+            <button className="ml-auto grid h-10 w-10 place-items-center text-cream" onClick={() => setOpen(false)} aria-label="Close"><X /></button>
+            <nav className="mt-6 flex flex-1 flex-col justify-center gap-2">
+              {[...links, ["reservar", t.nav.book]].map(([id, label], i) => (
+                <motion.a key={id} href={`#${id}`} onClick={() => setOpen(false)} initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 + i * 0.07 }}
+                  className="font-display text-5xl font-extrabold text-cream active:text-[var(--mustard)]">{label}</motion.a>
+              ))}
+            </nav>
+            <a href={waLink()} className="btn btn-primary" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
+  );
+}
+HERO — blob que muda de tema + pratos + cartões de localização
+
+Comportamento: a cada ~4,8s (ou ao tocar numa miniatura) o hero troca de tema: a cor de fundo, a forma orgânica (blob) e a foto do prato mudam com transição suave (referência "Smoothies"). Ao fazer scroll, o prato cresce e roda e o texto sobe (parallax). Folhas flutuam. Os 3 cartões de localização ficam na parte inferior do hero.
+
+tsx
+import { useEffect, useRef, useState } from "react";
+import { motion, AnimatePresence, useScroll, useTransform, useReducedMotion } from "motion/react";
+import { MapPin, Clock, MessageCircle } from "lucide-react";
+import { useT } from "./i18n";
+import { IMAGES, waLink } from "./site.config";
+import { SplitWords, Leaf } from "./utils";
+import { OpenBadge } from "./OpenBadge";
+
+const THEMES = [
+  { id: "burgers",   bg: "#1F3A2B", blob: "#2F5B3E", img: IMAGES.burger },
+  { id: "breakfast", bg: "#4A3220", blob: "#7A5232", img: IMAGES.breakfast },
+  { id: "cakes",     bg: "#2B1D17", blob: "#5A3A2A", img: IMAGES.cake },
+  { id: "smoothies", bg: "#2A4A35", blob: "#4F7A55", img: IMAGES.smoothie },
+] as const;
+
+// 3 formas com a MESMA estrutura (M + 4 curvas) para o morph funcionar
+const BLOBS = [
+  "M300,40 C440,30 560,130 570,270 C580,420 470,560 310,570 C150,580 40,470 35,320 C30,170 150,50 300,40 Z",
+  "M320,50 C470,60 580,170 560,310 C545,450 430,575 285,560 C140,545 30,430 50,280 C70,140 180,40 320,50 Z",
+  "M280,35 C430,25 575,150 565,300 C555,445 440,580 295,565 C150,550 25,440 40,295 C55,150 135,45 280,35 Z",
+];
+
+export function Hero() {
+  const { t } = useT();
+  const reduce = useReducedMotion();
+  const [i, setI] = useState(0);
+  const ref = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const plateScale = useTransform(scrollYProgress, [0, 1], [1, 1.3]);
+  const plateRotate = useTransform(scrollYProgress, [0, 1], [0, 16]);
+  const textY = useTransform(scrollYProgress, [0, 1], [0, -70]);
+  const th = THEMES[i];
+
+  useEffect(() => {
+    if (reduce) return;
+    const id = setInterval(() => setI((v) => (v + 1) % THEMES.length), 4800);
+    return () => clearInterval(id); // reinicia quando o utilizador escolhe um prato
+  }, [reduce, i]);
+
+  return (
+    <section id="inicio" ref={ref} className="relative min-h-[100svh] overflow-hidden text-cream">
+      <motion.div className="absolute inset-0" animate={{ backgroundColor: th.bg }} transition={{ duration: 0.9 }} />
+      {/* blob */}
+      <svg viewBox="0 0 600 600" className="absolute -right-[30%] top-[18%] h-[120vw] w-[120vw] md:-right-[8%] md:top-[6%] md:h-[78vh] md:w-[78vh]" aria-hidden>
+        <motion.path animate={{ d: BLOBS[i % 3], fill: th.blob }} transition={{ duration: 1.1, ease: "easeInOut" }} />
+      </svg>
+      <Leaf className="floaty absolute left-[-30px] top-24 h-36 text-[var(--moss)] opacity-70" style={{ ["--r" as any]: "-20deg" }} />
+      <Leaf className="floaty absolute bottom-48 right-[-20px] h-32 text-[var(--sage)] opacity-40" style={{ ["--r" as any]: "30deg", animationDelay: "1.2s" }} />
+
+      <div className="relative z-10 mx-auto grid min-h-[100svh] max-w-7xl grid-rows-[auto_1fr_auto] px-4 pb-6 pt-24 md:px-8">
+        <div className="grid items-center gap-6 md:grid-cols-2 md:gap-4">
+          <motion.div style={{ y: textY }}>
+            <p className="mb-3 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-[var(--mustard)]">{t.hero.eyebrow}</p>
+            <h1 className="font-display text-[2.7rem] font-extrabold leading-[0.98] md:text-7xl">
+              <SplitWords text={t.hero.title} delay={0.2} />
+            </h1>
+            <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9 }} className="mt-5 max-w-md text-base text-cream/85 md:text-lg">{t.hero.sub}</motion.p>
+            <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.1 }} className="mt-7 flex flex-wrap gap-3">
+              <a href="#reservar" className="btn btn-primary">{t.hero.book}</a>
+              <a href="#ementa" className="btn btn-ghost">{t.hero.menu}</a>
+            </motion.div>
+            <div className="mt-5"><OpenBadge dark /></div>
+          </motion.div>
+
+          {/* Prato */}
+          <div className="relative mx-auto grid aspect-square w-[78vw] max-w-[520px] place-items-center">
+            <motion.div style={{ scale: plateScale, rotate: plateRotate }} className="relative h-full w-full">
+              <AnimatePresence mode="popLayout">
+                <motion.img key={th.id} src={th.img} alt={t.themes[th.id]} fetchPriority="high"
+                  className="absolute inset-0 h-full w-full rounded-full border-[6px] border-[var(--mustard)] object-cover shadow-[0_40px_80px_-20px_rgba(0,0,0,.6)]"
+                  initial={{ opacity: 0, scale: 0.7, rotate: -28 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} exit={{ opacity: 0, scale: 1.12, rotate: 22 }}
+                  transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }} />
+              </AnimatePresence>
+            </motion.div>
+            {/* Seleção de pratos */}
+            <div className="absolute -bottom-5 left-1/2 flex -translate-x-1/2 gap-2 rounded-full bg-black/35 p-1.5 backdrop-blur">
+              {THEMES.map((x, idx) => (
+                <button key={x.id} onClick={() => setI(idx)} aria-label={t.themes[x.id]} aria-pressed={i === idx}
+                  className={`relative h-11 w-11 overflow-hidden rounded-full border-2 transition ${i === idx ? "border-[var(--mustard)] scale-110" : "border-transparent opacity-70"}`}>
+                  <img src={x.img} alt="" className="h-full w-full object-cover" />
+                </button>
+              ))}
+            </div>
+            <AnimatePresence mode="wait">
+              <motion.span key={th.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
+                className="absolute -top-2 right-0 rounded-full bg-[var(--mustard)] px-4 py-1.5 text-sm font-extrabold text-[var(--charcoal)] md:right-6">{t.themes[th.id]}</motion.span>
+            </AnimatePresence>
+          </div>
+        </div>
+
+        <div />
+
+        {/* Cartões de localização */}
+        <div className="mt-10 grid gap-3 md:grid-cols-3">
+          {[
+            { Icon: MapPin, title: t.cards.where, text: t.cards.whereText, href: "#mapa" },
+            { Icon: Clock, title: t.cards.hours, text: `${t.cards.week} · ${t.cards.weekend}`, href: "#mapa" },
+            { Icon: MessageCircle, title: t.cards.book, text: t.cards.bookText, href: waLink() },
+          ].map(({ Icon, title, text, href }, n) => (
+            <motion.a key={title} href={href} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.2 + n * 0.12 }}
+              whileTap={{ scale: 0.98 }} className="flex items-center gap-4 rounded-3xl border border-white/15 bg-white/10 p-4 backdrop-blur-md">
+              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[var(--mustard)] text-[var(--charcoal)]"><Icon size={22} /></span>
+              <span><b className="block text-sm uppercase tracking-wider text-[var(--mustard)]">{title}</b><span className="text-sm text-cream/90">{text}</span></span>
+            </motion.a>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+HERO "WOW" OPCIONAL (Fase 2) — vídeo do hambúrguer a montar-se com o scroll
+
+Só ativar quando existirem os frames em /public/frames/ (ex.: f_0001.webp … f_0120.webp) e, para telemóvel, /public/frames-m/ (vertical). Se não existirem ou se o utilizador tiver poupança de dados / pouca memória, usar o Hero normal.
+
+tsx
+// ScrollFramesHero.tsx — frames desenhados num canvas conforme o scroll (técnica do vídeo do hambúrguer)
+import { useEffect, useRef, useState } from "react";
+import { useScroll, useMotionValueEvent } from "motion/react";
+
+const COUNT = 120;
+const isMobile = () => window.matchMedia("(max-width: 768px)").matches;
+const src = (n: number) => `${isMobile() ? "/frames-m" : "/frames"}/f_${String(n).padStart(4, "0")}.webp`;
+
+export function ScrollFramesHero({ children }: { children: React.ReactNode }) {
+  const wrap = useRef<HTMLDivElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const imgs = useRef<HTMLImageElement[]>([]);
+  const last = useRef(-1);
+  const [ready, setReady] = useState(false);
+  const { scrollYProgress } = useScroll({ target: wrap, offset: ["start start", "end end"] });
+
+  const draw = (idx: number) => {
+    const c = canvas.current, img = imgs.current[idx];
+    if (!c || !img || !img.complete) return;
+    const ctx = c.getContext("2d")!;
+    const r = Math.max(c.width / img.naturalWidth, c.height / img.naturalHeight); // "cover"
+    const w = img.naturalWidth * r, h = img.naturalHeight * r;
+    ctx.drawImage(img, (c.width - w) / 2, (c.height - h) / 2, w, h);
+  };
+  const resize = () => {
+    const c = canvas.current!, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    c.width = c.clientWidth * dpr; c.height = c.clientHeight * dpr;
+    draw(Math.max(last.current, 0));
+  };
+
+  useEffect(() => {
+    // carrega o 1.º frame logo e os restantes em segundo plano
+    imgs.current = Array.from({ length: COUNT }, (_, i) => { const im = new Image(); im.decoding = "async"; im.src = src(i + 1); return im; });
+    imgs.current[0].onload = () => { resize(); draw(0); setReady(true); };
+    window.addEventListener("resize", resize);
+    return () => window.removeEventListener("resize", resize);
+  }, []);
+
+  useMotionValueEvent(scrollYProgress, "change", (v) => {
+    const idx = Math.min(COUNT - 1, Math.floor(v * COUNT));
+    if (idx !== last.current) { last.current = idx; requestAnimationFrame(() => draw(idx)); }
+  });
+
+  return (
+    <section ref={wrap} className="relative h-[420svh]">
+      <div className="sticky top-0 h-[100svh] overflow-hidden bg-[var(--forest)]">
+        <canvas ref={canvas} className="absolute inset-0 h-full w-full" aria-hidden />
+        <div className={`absolute inset-0 transition-opacity duration-700 ${ready ? "opacity-100" : "opacity-0"}`}>{children}</div>
+      </div>
+    </section>
+  );
+}
+// Uso: const wow = existemFrames && !navigator.connection?.saveData && (navigator.hardwareConcurrency ?? 4) >= 4;
+//      {wow ? <ScrollFramesHero><TextoDoHero/></ScrollFramesHero> : <Hero />}
+
+Como gerar o vídeo (Fase 2): usa a foto burger.jpg como imagem inicial numa ferramenta de vídeo por IA (Veo/Flow, Kling, etc.) com este prompt:
+
+"One continuous static-camera shot, no cuts. A burger floats and gently disassembles in mid-air, each layer (top bun, cheese, patty, corn, lettuce, bottom bun) separating vertically with soft spacing, then smoothly reassembles. Warm rustic café background in deep forest green with soft wooden tones and a faint yellow glow near the center, vignette toward the edges. Centered, symmetrical, premium food commercial look, sharp focus, no text, no extra objects. 10 seconds, vertical 9:16."
+
+Depois extrai os frames: ffmpeg -i burger.mp4 -vf "fps=12,scale=720:-2" -c:v libwebp -quality 72 frames-m/f_%04d.webp (versão vertical) e -vf "fps=12,scale=1280:-2" para frames/ (versão larga). Alvo: 90–120 frames, ≤ 3 MB no total para telemóvel.
+
+Faixa gigante em movimento (marquee, reage ao scroll)
+tsx
+import { motion, useScroll, useVelocity, useSpring, useTransform } from "motion/react";
+import { useT } from "./i18n";
+export function BigMarquee({ reverse = false, dark = false }: { reverse?: boolean; dark?: boolean }) {
+  const { t } = useT();
+  const { scrollY } = useScroll();
+  const v = useSpring(useVelocity(scrollY), { damping: 50, stiffness: 400 });
+  const skew = useTransform(v, [-2000, 2000], [-7, 7], { clamp: true });
+  const words = [...t.marquee, ...t.marquee, ...t.marquee, ...t.marquee];
+  return (
+    <motion.div style={{ skewX: skew }} className={`overflow-hidden py-5 ${dark ? "bg-[var(--mustard)] text-[var(--charcoal)]" : "bg-[var(--forest)] text-cream"}`} aria-hidden>
+      <div className={`marquee-track ${reverse ? "reverse" : ""}`}>
+        {[0, 1].map((k) => (
+          <div key={k} className="flex shrink-0 items-center">
+            {words.map((w, i) => (
+              <span key={i} className="font-display flex items-center text-[3.2rem] font-extrabold uppercase leading-none md:text-[6rem]">
+                {w}<span className="mx-6 text-[0.5em] text-[var(--mustard)]">✦</span>
+              </span>
+            ))}
+          </div>
+        ))}
+      </div>
+    </motion.div>
+  );
+}
+Serviços (id="servicos")
+
+Cartões com foto + texto; em mobile entram em cascata; em desktop levantam e inclinam ligeiramente ao passar o rato. O cartão "Vegano" tem fundo verde-musgo e uma folha.
+
+tsx
+import { motion } from "motion/react";
+import { useT } from "./i18n";
+import { IMAGES } from "./site.config";
+import { Reveal, Leaf } from "./utils";
+
+const IMG: Record<string, string> = { breakfast: IMAGES.breakfast, burgers: IMAGES.burger, cakes: IMAGES.cake, smoothies: IMAGES.smoothie, vegan: IMAGES.ig[2] };
+
+export function Services() {
+  const { t } = useT();
+  return (
+    <section id="servicos" className="bg-[var(--paper)] px-4 py-20 md:px-8 md:py-28">
+      <div className="mx-auto max-w-7xl">
+        <Reveal>
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--mustard-deep)]">{t.services.eyebrow}</p>
+          <h2 className="font-display mt-2 max-w-2xl text-4xl font-extrabold md:text-6xl">{t.services.title}</h2>
+          <p className="mt-3 max-w-xl text-[#5b5240]">{t.services.sub}</p>
+        </Reveal>
+        <div className="mt-12 grid gap-5 md:grid-cols-6">
+          {t.services.items.map((s, i) => (
+            <motion.article key={s.k} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ delay: (i % 3) * 0.1, duration: 0.7 }}
+              whileHover={{ y: -8, rotate: i % 2 ? 0.6 : -0.6 }}
+              className={`group relative overflow-hidden rounded-[2rem] ${s.k === "vegan" ? "bg-[var(--moss)] text-cream md:col-span-6" : "bg-white md:col-span-2"} ${i < 2 ? "md:col-span-3" : ""} shadow-[0_24px_50px_-30px_rgba(31,58,43,.6)]`}>
+              <div className="aspect-[4/3] overflow-hidden md:aspect-[16/10]">
+                <img src={IMG[s.k]} alt={s.t} loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-700 group-hover:scale-110" />
+              </div>
+              <div className="p-6">
+                <h3 className="font-display text-2xl font-extrabold">{s.t}</h3>
+                <p className={`mt-2 ${s.k === "vegan" ? "text-cream/85" : "text-[#5b5240]"}`}>{s.d}</p>
+              </div>
+              {s.k === "vegan" && <Leaf className="absolute right-6 top-6 h-16 text-[var(--sage)]/60" />}
+            </motion.article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+(O grid deve ficar equilibrado: 2 cartões grandes em cima (3 colunas cada), 2 médios + o vegano largo em baixo. Ajusta as col-span se necessário.)
+
+Ementa (id="ementa") — favoritos + quadro de giz vegano
+tsx
+import { useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
+import { useT } from "./i18n";
+import { IMAGES } from "./site.config";
+import { Reveal } from "./utils";
+
+const VEGAN = [
+  ["Empanada Vegana", "4,99€"], ["Arepa Vegana", "8,99€"], ["Prego Vegano", "9,99€"], ["Nuggets Veganos", "9,99€"],
+  ["Salada Vegana", "10,99€"], ["Cachapa Vegana", "13,99€"], ["Prato Vegano", "13,99€"], ["Prego no Prato Vegano", "13,99€"],
+  ["Pepito Vegano", "13,99€"], ["Sobremesa Vegana (Açaí)", "9,99€"],
+]; // [[confirmar preços com o dono]]
+const FAV_IMG = [IMAGES.burger, IMAGES.breakfast, IMAGES.cake, IMAGES.smoothie, IMAGES.ig[2], IMAGES.ig[4]];
+
+export function MenuSection() {
+  const { t } = useT();
+  const [tab, setTab] = useState<"favs" | "vegan">("favs");
+  return (
+    <section id="ementa" className="bg-[var(--cream)] px-4 py-20 md:px-8 md:py-28">
+      <div className="mx-auto max-w-6xl">
+        <Reveal>
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--mustard-deep)]">{t.menu.eyebrow}</p>
+          <h2 className="font-display mt-2 text-4xl font-extrabold md:text-6xl">{t.menu.title}</h2>
+          <p className="mt-3 max-w-xl text-[#5b5240]">{t.menu.sub}</p>
+        </Reveal>
+        <div className="mt-8 inline-flex rounded-full bg-white p-1 shadow">
+          {(["favs", "vegan"] as const).map((k) => (
+            <button key={k} onClick={() => setTab(k)} className="relative px-6 py-2.5 text-sm font-bold">
+              {tab === k && <motion.span layoutId="menutab" className="absolute inset-0 -z-0 rounded-full bg-[var(--forest)]" />}
+              <span className={`relative z-10 ${tab === k ? "text-cream" : ""}`}>{k === "favs" ? t.menu.favs : t.menu.vegan}</span>
+            </button>
+          ))}
+        </div>
+        <AnimatePresence mode="wait">
+          {tab === "favs" ? (
+            <motion.div key="f" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} className="no-scrollbar mt-8 flex snap-x gap-4 overflow-x-auto pb-4 md:grid md:grid-cols-3 md:overflow-visible">
+              {t.menu.favItems.map((name, i) => (
+                <motion.figure key={name} whileTap={{ scale: 0.97 }} className="relative aspect-[4/5] w-[72vw] shrink-0 snap-center overflow-hidden rounded-[2rem] md:w-auto">
+                  <img src={FAV_IMG[i]} alt={name} loading="lazy" className="h-full w-full object-cover" />
+                  <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent p-5 font-display text-xl font-extrabold text-cream">{name}</figcaption>
+                </motion.figure>
+              ))}
+            </motion.div>
+          ) : (
+            <motion.div key="v" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} className="chalk chalk-text mt-8 p-6 md:p-12">
+              <h3 className="font-display text-center text-4xl font-extrabold tracking-wide md:text-6xl">{t.menu.veganTitle.toUpperCase()}</h3>
+              <ul className="mx-auto mt-8 max-w-2xl">
+                {VEGAN.map(([n, p], i) => (
+                  <motion.li key={n} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.05 }} className="chalk-line flex items-baseline justify-between gap-4 py-3 text-lg md:text-xl">
+                    <span>{n}</span><span className="font-bold text-[var(--mustard)]">{p}</span>
+                  </motion.li>
+                ))}
+                <li className="flex justify-between py-3 text-lg"><span>{t.menu.extra}</span><span className="font-bold text-[var(--mustard)]">3,99€</span></li>
+              </ul>
+              <p className="mt-4 text-center text-xs opacity-70">{t.menu.veganNote}</p>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </section>
+  );
+}
+Galeria (id="galeria") — mosaico + lightbox
+
+Mosaico com columns-2 md:columns-3, cada foto entra com um pequeno atraso; ao tocar, abre em ecrã inteiro com transição layoutId; navegação por swipe/setas e Esc para fechar. Fotos: IMAGES.ig, burger, interior, fachada, breakfast, cake, smoothie.
+
+tsx
+import { useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
+import { X } from "lucide-react";
+import { useT } from "./i18n";
+import { IMAGES } from "./site.config";
+import { Reveal } from "./utils";
+
+const PICS = [IMAGES.fachada, IMAGES.burger, ...IMAGES.ig.slice(0, 3), IMAGES.interior, IMAGES.cake, IMAGES.breakfast, ...IMAGES.ig.slice(3), IMAGES.smoothie];
+
+export function Gallery() {
+  const { t } = useT();
+  const [sel, setSel] = useState<string | null>(null);
+  return (
+    <section id="galeria" className="bg-[var(--forest)] px-4 py-20 text-cream md:px-8 md:py-28">
+      <div className="mx-auto max-w-7xl">
+        <Reveal>
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--mustard)]">{t.gallery.eyebrow}</p>
+          <h2 className="font-display mt-2 text-4xl font-extrabold md:text-6xl">{t.gallery.title}</h2>
+          <p className="mt-3 text-cream/75">{t.gallery.sub}</p>
+        </Reveal>
+        <div className="mt-10 columns-2 gap-3 md:columns-3 md:gap-5">
+          {PICS.map((src, i) => (
+            <motion.button key={src} layoutId={src} onClick={() => setSel(src)} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-40px" }} transition={{ delay: (i % 3) * 0.08 }}
+              whileTap={{ scale: 0.97 }} className="mb-3 block w-full overflow-hidden rounded-3xl md:mb-5" aria-label={`Foto ${i + 1}`}>
+              <img src={src} alt="Niquita Coffee Shop, Funchal" loading="lazy" decoding="async" className="w-full object-cover transition duration-500 hover:scale-105" />
+            </motion.button>
+          ))}
+        </div>
+      </div>
+      <AnimatePresence>
+        {sel && (
+          <motion.div className="fixed inset-0 z-[80] grid place-items-center bg-black/90 p-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setSel(null)}>
+            <motion.img layoutId={sel} src={sel} alt="" className="max-h-[88svh] max-w-full rounded-3xl object-contain" />
+            <button className="absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full bg-white/15" aria-label="Close"><X /></button>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </section>
+  );
+}
+A casa (id="casa") — texto que "acende" palavra a palavra + frase entre aspas
+tsx
+import { useRef } from "react";
+import { motion, useScroll, useTransform, MotionValue } from "motion/react";
+import { useT } from "./i18n";
+import { IMAGES } from "./site.config";
+import { Reveal } from "./utils";
+
+function Word({ w, p, range }: { w: string; p: MotionValue<number>; range: [number, number] }) {
+  const o = useTransform(p, range, [0.15, 1]);
+  return <span className="mr-[0.28em] inline-block"><motion.span style={{ opacity: o }}>{w}</motion.span></span>;
+}
+export function About() {
+  const { t } = useT();
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.85", "end 0.5"] });
+  const words = t.about.p1.split(" ");
+  const imgY = useTransform(useScroll({ target: ref, offset: ["start end", "end start"] }).scrollYProgress, [0, 1], ["-8%", "8%"]);
+  return (
+    <section id="casa" className="relative overflow-hidden bg-[var(--paper)] px-4 py-20 md:px-8 md:py-28">
+      <div className="mx-auto grid max-w-7xl items-center gap-12 md:grid-cols-2">
+        <div ref={ref}>
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--mustard-deep)]">{t.about.eyebrow}</p>
+          <h2 className="font-display mt-2 text-4xl font-extrabold md:text-6xl">{t.about.title}</h2>
+          <p className="mt-6 text-xl leading-relaxed md:text-2xl">
+            {words.map((w, i) => <Word key={i} w={w} p={scrollYProgress} range={[i / words.length, (i + 1) / words.length]} />)}
+          </p>
+          <Reveal><p className="mt-5 text-[#5b5240]">{t.about.p2}</p></Reveal>
+        </div>
+        <div className="relative">
+          <div className="aspect-[4/5] overflow-hidden rounded-[2.5rem] wood p-2 shadow-2xl">
+            <motion.img style={{ y: imgY, scale: 1.15 }} src={IMAGES.interior} alt="Interior do Niquita Coffee Shop" loading="lazy" className="h-full w-full rounded-[2rem] object-cover" />
+          </div>
+          <Reveal delay={0.2} className="absolute -bottom-8 left-4 right-4 md:-left-10 md:right-auto md:max-w-sm">
+            <blockquote className="rounded-3xl bg-[var(--mustard)] p-6 shadow-xl">
+              <span className="font-display text-6xl font-extrabold leading-none text-[var(--forest)]">“</span>
+              <p className="font-display -mt-4 text-2xl font-extrabold leading-tight text-[var(--charcoal)]">{t.about.quote}</p>
+              <footer className="mt-3 text-sm font-semibold text-[var(--forest)]">{t.about.by}</footer>
+            </blockquote>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+}
+Instagram — interface do perfil + Reel integrado
+
+Mostra uma "moldura de telemóvel" com o perfil (avatar "N", @handle, estatísticas editáveis), grelha de 6 fotos que abrem o Instagram ao tocar e, se SITE.reelUrl existir, o Reel integrado (embed oficial). Se não existir, mostra só a interface.
+
+tsx
+import { useEffect } from "react";
+import { motion } from "motion/react";
+import { Instagram } from "lucide-react";
+import { useT } from "./i18n";
+import { SITE, IMAGES } from "./site.config";
+import { Reveal } from "./utils";
+
+export function InstagramSection() {
+  const { t } = useT();
+  useEffect(() => {
+    if (!SITE.reelUrl) return;
+    const id = "ig-embed";
+    if (!document.getElementById(id)) {
+      const s = document.createElement("script"); s.id = id; s.async = true; s.src = "https://www.instagram.com/embed.js";
+      s.onload = () => (window as any).instgrm?.Embeds.process(); document.body.appendChild(s);
+    } else (window as any).instgrm?.Embeds.process();
+  }, []);
+  return (
+    <section id="instagram" className="bg-[var(--cream)] px-4 py-20 md:px-8 md:py-28">
+      <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-2">
+        <Reveal>
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--mustard-deep)]">{t.ig.eyebrow}</p>
+          <h2 className="font-display mt-2 text-4xl font-extrabold md:text-5xl">{t.ig.title}</h2>
+          <p className="mt-3 text-[#5b5240]">{t.ig.sub}</p>
+          <a href={SITE.instagramUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-6"><Instagram size={18} /> {t.ig.follow}</a>
+        </Reveal>
+        <div className="grid gap-5 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
+          {/* Moldura do perfil */}
+          <motion.div initial={{ opacity: 0, y: 40, rotate: -2 }} whileInView={{ opacity: 1, y: 0, rotate: -2 }} viewport={{ once: true }} whileHover={{ rotate: 0 }} className="overflow-hidden rounded-[2rem] border-[6px] border-[var(--charcoal)] bg-white shadow-2xl">
+            <div className="flex items-center gap-3 p-4">
+              <img src="/images/logo-n.png" alt="" className="h-14 w-14 rounded-full" />
+              <div className="text-sm leading-tight"><b className="block">@{SITE.instagram}</b><span className="text-[#6b6b6b]">{SITE.instagramStats.posts} {t.ig.posts} · {SITE.instagramStats.followers} {t.ig.followers}</span></div>
+            </div>
+            <div className="grid grid-cols-3 gap-0.5">
+              {IMAGES.ig.map((src) => (
+                <a key={src} href={SITE.instagramUrl} target="_blank" rel="noopener noreferrer" className="aspect-square overflow-hidden"><img src={src} alt="" loading="lazy" className="h-full w-full object-cover transition hover:scale-110" /></a>
+              ))}
+            </div>
+          </motion.div>
+          {SITE.reelUrl && (
+            <div className="overflow-hidden rounded-[2rem] bg-white p-2 shadow-2xl">
+              <blockquote className="instagram-media" data-instgrm-permalink={SITE.reelUrl} data-instgrm-version="14" style={{ margin: 0, width: "100%", minWidth: 0 }}>
+                <a href={SITE.reelUrl}>{t.ig.reel}</a>
+              </blockquote>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+Mapa e como chegar (id="mapa")
+
+Google Maps incorporado (sem chave de API), 3 botões de rota (Google Maps / Waze / Apple Maps), botão de ligar e cartão com morada e horário.
+
+tsx
+import { Navigation, Phone } from "lucide-react";
+import { useT } from "./i18n";
+import { SITE, mapsEmbed, routes } from "./site.config";
+import { Reveal } from "./utils";
+import { OpenBadge } from "./OpenBadge";
+
+export function MapSection() {
+  const { t } = useT();
+  return (
+    <section id="mapa" className="bg-[var(--forest)] px-4 py-20 text-cream md:px-8 md:py-28">
+      <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-5">
+        <Reveal className="md:col-span-2">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--mustard)]">{t.map.eyebrow}</p>
+          <h2 className="font-display mt-2 text-4xl font-extrabold md:text-5xl">{t.map.title}</h2>
+          <p className="mt-3 text-cream/80">{t.map.sub}</p>
+          <div className="mt-5"><OpenBadge dark /></div>
+          <p className="mt-4 text-sm text-cream/80">{t.cards.week}<br />{t.cards.weekend}</p>
+          <div className="mt-7 grid gap-3">
+            <a className="btn btn-primary" href={routes.google} target="_blank" rel="noopener noreferrer"><Navigation size={18} /> {t.map.google}</a>
+            <div className="grid grid-cols-2 gap-3">
+              <a className="btn btn-ghost" href={routes.waze} target="_blank" rel="noopener noreferrer">{t.map.waze}</a>
+              <a className="btn btn-ghost" href={routes.apple} target="_blank" rel="noopener noreferrer">{t.map.apple}</a>
+            </div>
+            <a className="btn btn-ghost" href={`tel:${SITE.phoneTel}`}><Phone size={18} /> {t.map.call} {SITE.phoneDisplay}</a>
+          </div>
+        </Reveal>
+        <Reveal delay={0.1} className="md:col-span-3">
+          <div className="overflow-hidden rounded-[2rem] border-[6px] border-[var(--mustard)] shadow-2xl">
+            <iframe title="Mapa Niquita Coffee Shop" src={mapsEmbed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="h-[360px] w-full md:h-[520px]" allowFullScreen />
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+RESERVAR (id="reservar") — a mensagem forma-se em tempo real
+
+O cliente escolhe o que quer; ao lado (ou por baixo, em mobile) vê uma conversa de WhatsApp a formar-se (bolhas verdes, animação "a escrever…" e atualização em tempo real); no fim toca em "Enviar por WhatsApp" e abre o chat já escrito. A mensagem vai sempre em português para a equipa (o site avisa isso na língua do cliente).
+
+tsx
+import { useMemo, useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
+import { Send } from "lucide-react";
+import { useT } from "./i18n";
+import { SITE, waLink } from "./site.config";
+import { hoursFor } from "./openStatus";
+import { Reveal } from "./utils";
+
+const toMin = (s: string) => { const [h, m] = s.split(":").map(Number); return h * 60 + m; };
+const slotsFor = (date: string) => {
+  if (!date) return [];
+  const wd = new Date(date + "T12:00:00").getDay();
+  const h = hoursFor(wd); const out: string[] = [];
+  for (let m = toMin(h.open); m <= toMin(h.close) - 60; m += 30) out.push(`${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`);
+  return out;
+};
+const TYPES_PT = ["reservar mesa", "fazer um pedido", "encomendar um bolo", "tirar uma dúvida"];
+const WHERE_PT = ["", "no interior", "na esplanada"];
+
+export function ReserveForm() {
+  const { t } = useT();
+  const today = new Date().toISOString().slice(0, 10);
+  const [f, setF] = useState({ type: 0, name: "", people: 2, date: "", time: "", where: 0, vegan: false, notes: "" });
+  const set = (k: string, v: any) => setF((p) => ({ ...p, [k]: v, ...(k === "date" ? { time: "" } : {}) }));
+  const slots = useMemo(() => slotsFor(f.date), [f.date]);
+
+  const msg = useMemo(() => {
+    const d = f.date ? new Intl.DateTimeFormat("pt-PT", { weekday: "long", day: "numeric", month: "long" }).format(new Date(f.date + "T12:00:00")) : "";
+    const isBook = f.type === 0;
+    let m = `Olá, Niquita! 👋\nQueria *${TYPES_PT[f.type]}*`;
+    if (isBook) m += ` para *${f.people} ${f.people === 1 ? "pessoa" : "pessoas"}*`;
+    if (d) m += `, ${isBook ? "para" : "para o dia"} *${d}*`;
+    if (f.time) m += ` às *${f.time}*`;
+    if (isBook && WHERE_PT[f.where]) m += `, *${WHERE_PT[f.where]}*`;
+    m += ".";
+    if (f.vegan) m += "\nPreciso de opção vegana. 🌱";
+    if (f.notes.trim()) m += `\nNota: ${f.notes.trim()}`;
+    m += `\n\nNome: ${f.name.trim() || "…"}\nObrigado! (enviado pelo site)`;
+    return m;
+  }, [f]);
+
+  const [err, setErr] = useState(false);
+  const send = () => {
+    if (!f.name.trim()) return setErr(true);
+    setErr(false);
+    window.open(waLink(msg), "_blank", "noopener,noreferrer");
+  };
+  const field = "w-full rounded-2xl border border-black/10 bg-white px-4 py-3 text-base outline-none focus:border-[var(--mustard)] focus:ring-2 focus:ring-[var(--mustard)]/40";
+
+  return (
+    <section id="reservar" className="bg-[var(--paper)] px-4 py-20 md:px-8 md:py-28">
+      <div className="mx-auto max-w-6xl">
+        <Reveal>
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--mustard-deep)]">{t.form.eyebrow}</p>
+          <h2 className="font-display mt-2 text-4xl font-extrabold md:text-6xl">{t.form.title}</h2>
+          <p className="mt-3 max-w-xl text-[#5b5240]">{t.form.sub}</p>
+        </Reveal>
+        <div className="mt-10 grid gap-8 md:grid-cols-2">
+          {/* Formulário */}
+          <div className="space-y-4">
+            <div>
+              <label className="mb-2 block text-sm font-bold">{t.form.type}</label>
+              <div className="flex flex-wrap gap-2">
+                {t.form.types.map((x, i) => (
+                  <button key={x} type="button" onClick={() => set("type", i)} aria-pressed={f.type === i}
+                    className={`rounded-full border px-4 py-2.5 text-sm font-bold transition ${f.type === i ? "border-[var(--forest)] bg-[var(--forest)] text-cream" : "border-black/15 bg-white"}`}>{x}</button>
+                ))}
+              </div>
+            </div>
+            <div><label className="mb-1 block text-sm font-bold" htmlFor="n">{t.form.name}</label>
+              <input id="n" className={`${field} ${err ? "border-red-500" : ""}`} value={f.name} onChange={(e) => set("name", e.target.value)} autoComplete="given-name" />
+              {err && <p className="mt-1 text-sm text-red-600">{t.form.missing}</p>}</div>
+            {f.type === 0 && (
+              <div className="flex items-center justify-between rounded-2xl bg-white p-3">
+                <span className="text-sm font-bold">{t.form.people}</span>
+                <div className="flex items-center gap-4">
+                  <button type="button" className="h-10 w-10 rounded-full bg-[var(--cream)] text-xl font-bold" onClick={() => set("people", Math.max(1, f.people - 1))} aria-label="-">−</button>
+                  <b className="w-6 text-center text-lg">{f.people}</b>
+                  <button type="button" className="h-10 w-10 rounded-full bg-[var(--mustard)] text-xl font-bold" onClick={() => set("people", Math.min(20, f.people + 1))} aria-label="+">+</button>
+                </div>
+              </div>
+            )}
+            <div className="grid grid-cols-2 gap-3">
+              <div><label className="mb-1 block text-sm font-bold" htmlFor="d">{t.form.date}</label><input id="d" type="date" min={today} className={field} value={f.date} onChange={(e) => set("date", e.target.value)} /></div>
+              <div><label className="mb-1 block text-sm font-bold" htmlFor="h">{t.form.time}</label>
+                <select id="h" className={field} value={f.time} onChange={(e) => set("time", e.target.value)} disabled={!f.date}>
+                  <option value="">{t.form.pick}</option>{slots.map((s) => <option key={s}>{s}</option>)}
+                </select></div>
+            </div>
+            {f.type === 0 && (
+              <div><label className="mb-2 block text-sm font-bold">{t.form.where}</label>
+                <div className="flex flex-wrap gap-2">{t.form.wheres.map((x, i) => (
+                  <button key={x} type="button" onClick={() => set("where", i)} aria-pressed={f.where === i}
+                    className={`rounded-full border px-4 py-2.5 text-sm font-bold ${f.where === i ? "border-[var(--forest)] bg-[var(--forest)] text-cream" : "border-black/15 bg-white"}`}>{x}</button>))}</div></div>
+            )}
+            <label className="flex items-center gap-3 rounded-2xl bg-white p-3 text-sm font-bold"><input type="checkbox" className="h-5 w-5 accent-[var(--moss)]" checked={f.vegan} onChange={(e) => set("vegan", e.target.checked)} /> 🌱 {t.form.vegan}</label>
+            <div><label className="mb-1 block text-sm font-bold" htmlFor="o">{t.form.notes}</label><textarea id="o" rows={2} className={field} value={f.notes} onChange={(e) => set("notes", e.target.value)} /></div>
+          </div>
+
+          {/* Conversa de WhatsApp a formar-se */}
+          <div className="md:sticky md:top-24 md:self-start">
+            <p className="mb-2 text-sm font-bold uppercase tracking-widest text-[#5b5240]">{t.form.preview}</p>
+            <div className="overflow-hidden rounded-[2rem] border-[6px] border-[var(--charcoal)] shadow-2xl">
+              <div className="flex items-center gap-3 bg-[#075E54] p-3 text-white">
+                <img src="/images/logo-n.png" alt="" className="h-9 w-9 rounded-full" /><div className="text-sm leading-tight"><b>Niquita Coffee Shop</b><br /><span className="text-xs opacity-80">WhatsApp</span></div>
+              </div>
+              <div className="min-h-[300px] bg-[#ECE5DD] p-4" style={{ backgroundImage: "radial-gradient(rgba(0,0,0,.04) 1px, transparent 1px)", backgroundSize: "14px 14px" }}>
+                <AnimatePresence mode="popLayout">
+                  <motion.div key={msg} initial={{ opacity: 0, y: 14, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.25 }}
+                    className="ml-auto max-w-[88%] whitespace-pre-line rounded-2xl rounded-tr-sm bg-[#DCF8C6] p-3 text-[15px] shadow">
+                    {msg.split(/(\*[^*]+\*)/g).map((p, i) => p.startsWith("*") ? <b key={i}>{p.slice(1, -1)}</b> : <span key={i}>{p}</span>)}
+                    <span className="mt-1 block text-right text-[11px] text-black/45">✓✓</span>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+            </div>
+            <button onClick={send} className="btn btn-primary mt-5 w-full text-lg"><Send size={20} /> {t.form.send}</button>
+            <p className="mt-3 text-center text-xs text-[#5b5240]">{t.form.note}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+(Mostrar apenas as perguntas FAQ sem [[ ]]. Se SITE.whatsapp for número fixo e o dono não tiver WhatsApp, trocar o botão por "Ligar" e/ou e-mail.)
+
+FAQ + schema
+tsx
+import { useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
+import { useT } from "./i18n";
+import { Reveal } from "./utils";
+
+export function FAQ() {
+  const { t } = useT();
+  const [open, setOpen] = useState<number | null>(0);
+  const items = t.faq.items.filter((x) => !x.a.includes("[["));
+  return (
+    <section id="faq" className="bg-[var(--cream)] px-4 py-20 md:px-8 md:py-28">
+      <div className="mx-auto max-w-3xl">
+        <Reveal><p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--mustard-deep)]">{t.faq.eyebrow}</p>
+          <h2 className="font-display mt-2 text-4xl font-extrabold md:text-5xl">{t.faq.title}</h2></Reveal>
+        <div className="mt-8 space-y-3">
+          {items.map((it, i) => (
+            <div key={it.q} className="rounded-3xl bg-white shadow-sm">
+              <button className="flex w-full items-center justify-between gap-4 p-5 text-left" aria-expanded={open === i} onClick={() => setOpen(open === i ? null : i)}>
+                <h3 className="font-display text-lg font-extrabold md:text-xl">{it.q}</h3>
+                <motion.span animate={{ rotate: open === i ? 45 : 0 }} className="text-3xl leading-none text-[var(--mustard-deep)]">+</motion.span>
+              </button>
+              <AnimatePresence initial={false}>
+                {open === i && (<motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden"><p className="px-5 pb-5 text-[#5b5240]">{it.a}</p></motion.div>)}
+              </AnimatePresence>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+Barra fixa mobile + botão flutuante + rodapé
+tsx
+import { motion, useScroll, useMotionValueEvent } from "motion/react";
+import { useState } from "react";
+import { CalendarCheck, Navigation, MessageCircle } from "lucide-react";
+import { useT } from "./i18n";
+import { waLink, SITE } from "./site.config";
+
+export function StickyBar() {
+  const { t } = useT();
+  const [show, setShow] = useState(false);
+  const { scrollY } = useScroll();
+  useMotionValueEvent(scrollY, "change", (v) => setShow(v > 700));
+  return (
+    <motion.div initial={false} animate={{ y: show ? 0 : 100, opacity: show ? 1 : 0 }} transition={{ type: "spring", stiffness: 260, damping: 26 }}
+      className="fixed inset-x-3 bottom-3 z-50 grid grid-cols-3 gap-2 rounded-[1.6rem] bg-[var(--forest)]/95 p-2 shadow-2xl backdrop-blur md:hidden" style={{ paddingBottom: "max(0.5rem, env(safe-area-inset-bottom))" }}>
+      <a href="#reservar" className="flex flex-col items-center gap-1 rounded-2xl bg-[var(--mustard)] py-2.5 text-xs font-extrabold text-[var(--charcoal)]"><CalendarCheck size={20} />{t.sticky.book}</a>
+      <a href="#mapa" className="flex flex-col items-center gap-1 rounded-2xl py-2.5 text-xs font-bold text-cream"><Navigation size={20} />{t.sticky.route}</a>
+      <a href={waLink()} target="_blank" rel="noopener noreferrer" className="flex flex-col items-center gap-1 rounded-2xl py-2.5 text-xs font-bold text-cream"><MessageCircle size={20} />{t.sticky.wa}</a>
+    </motion.div>
+  );
+}
+
+export function Footer() {
+  const { t } = useT();
+  return (
+    <footer className="bg-[var(--charcoal)] px-4 pb-28 pt-14 text-cream md:px-8 md:pb-12">
+      <div className="mx-auto grid max-w-7xl gap-8 md:grid-cols-3">
+        <div><div className="flex items-center gap-2"><img src="/images/logo-n.png" alt="" className="h-10 w-10 rounded-full" /><b className="font-display text-xl">Niquita Coffee Shop</b></div>
+          <p className="mt-3 text-sm text-cream/70">{SITE.address.street}<br />{SITE.address.postalCode} {SITE.address.city}, {SITE.address.region}</p></div>
+        <div className="text-sm text-cream/80"><b className="text-[var(--mustard)]">{t.cards.hours}</b><p className="mt-2">{t.cards.week}<br />{t.cards.weekend}</p></div>
+        <div className="text-sm text-cream/80"><b className="text-[var(--mustard)]">Contacto</b>
+          <p className="mt-2"><a href={`tel:${SITE.phoneTel}`}>{SITE.phoneDisplay}</a><br /><a href={SITE.instagramUrl} target="_blank" rel="noopener noreferrer">@{SITE.instagram}</a></p></div>
+      </div>
+      <p className="mx-auto mt-10 max-w-7xl border-t border-white/10 pt-5 text-xs text-cream/50">© 2026 Niquita Coffee Shop. {t.footer.rights} · {t.footer.made}</p>
+    </footer>
+  );
+}
+App.tsx — ordem final
+tsx
+export default function App() {
+  return (
+    <LangProvider>
+      <Preloader />
+      <Header />
+      <main>
+        <Hero />            {/* ou <ScrollFramesHero> na Fase 2 */}
+        <BigMarquee />
+        <Services />
+        <MenuSection />
+        <BigMarquee reverse dark />
+        <Gallery />
+        <About />
+        <InstagramSection />
+        <MapSection />
+        <ReserveForm />
+        <FAQ />
+      </main>
+      <Footer />
+      <StickyBar />
+    </LangProvider>
+  );
+}
+SEO — PARA O GOOGLE E PARA AS IAs (obrigatório)
+
+Regra de ouro: muitos rastreadores de IA não executam JavaScript. Por isso, o essencial (nome, morada, horário, o que servem, FAQ) tem de estar no HTML estático, e não só nos componentes React.
+
+index.html
+html
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Niquita Coffee Shop | Café, hambúrgueres e bolos no Funchal</title>
+  <meta name="description" content="Café, pequeno-almoço, hambúrgueres, pepitos, bolos e opções veganas no Funchal, Madeira. Aberto todos os dias. Reserva por WhatsApp." />
+  <link rel="canonical" href="https://[[dominio.pt]]/" />
+  <link rel="alternate" hreflang="pt-PT" href="https://[[dominio.pt]]/" />
+  <link rel="alternate" hreflang="en" href="https://[[dominio.pt]]/en" />
+  <link rel="alternate" hreflang="de" href="https://[[dominio.pt]]/de" />
+  <link rel="alternate" hreflang="es" href="https://[[dominio.pt]]/es" />
+  <link rel="alternate" hreflang="x-default" href="https://[[dominio.pt]]/" />
+  <meta name="theme-color" content="#1F3A2B" />
+  <meta property="og:type" content="restaurant" />
+  <meta property="og:title" content="Niquita Coffee Shop | Funchal" />
+  <meta property="og:description" content="Café, hambúrgueres, bolos e opções veganas no Funchal. Reserva por WhatsApp." />
+  <meta property="og:image" content="https://[[dominio.pt]]/images/fachada.jpg" />
+  <meta property="og:locale" content="pt_PT" />
+  <link rel="icon" href="/images/logo-n.png" />
+  <link rel="preload" as="image" href="/images/burger.jpg" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["CafeOrCoffeeShop", "Restaurant"],
+    "name": "Niquita Coffee Shop",
+    "url": "https://[[dominio.pt]]/",
+    "image": ["https://[[dominio.pt]]/images/fachada.jpg", "https://[[dominio.pt]]/images/burger.jpg"],
+    "telephone": "+351291654736",
+    "description": "Café, hamburgueria e bistrô no Funchal, Madeira, com pequeno-almoço, hambúrgueres, pepitos, bolos, smoothies e opções veganas.",
+    "address": { "@type": "PostalAddress", "streetAddress": "R. do Vale da Ajuda 46, Edf. Jardim Fórum Plaza", "postalCode": "9000-116", "addressLocality": "Funchal", "addressRegion": "Madeira", "addressCountry": "PT" },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "09:00", "closes": "22:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday","Sunday"], "opens": "10:00", "closes": "23:00" }
+    ],
+    "servesCuisine": ["Café", "Hamburgueria", "Bistrô", "Vegano"],
+    "hasMenu": "https://[[dominio.pt]]/#ementa",
+    "acceptsReservations": "True",
+    "sameAs": ["https://www.instagram.com/niquitacoffeeshop.pt/"],
+    "areaServed": "Funchal, Madeira"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "Onde fica o Niquita Coffee Shop?", "acceptedAnswer": { "@type": "Answer", "text": "Na R. do Vale da Ajuda 46, Edf. Jardim Fórum Plaza, 9000-116 Funchal, Madeira." } },
+      { "@type": "Question", "name": "Qual é o horário?", "acceptedAnswer": { "@type": "Answer", "text": "De segunda a sexta, das 9h às 22h. Ao sábado e domingo, das 10h às 23h." } },
+      { "@type": "Question", "name": "Como posso reservar mesa?", "acceptedAnswer": { "@type": "Answer", "text": "Através do formulário do site, que prepara a mensagem e abre o WhatsApp, ou por telefone." } },
+      { "@type": "Question", "name": "Têm opções veganas?", "acceptedAnswer": { "@type": "Answer", "text": "Sim: empanada, arepa, prego, nuggets, salada, cachapa, pepito, prato e sobremesa vegana." } }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div id="root"></div>
+  <!-- Conteúdo estático para rastreadores sem JavaScript (IAs) -->
+  <noscript>
+    <h1>Niquita Coffee Shop, café, hamburgueria e bistrô no Funchal, Madeira</h1>
+    <p>Pequeno-almoço, café, hambúrgueres, pepitos, bolos, smoothies e opções veganas. Aberto todos os dias.</p>
+    <p>Morada: R. do Vale da Ajuda 46, Edf. Jardim Fórum Plaza, 9000-116 Funchal, Madeira.</p>
+    <p>Horário: segunda a sexta 9h–22h; sábado e domingo 10h–23h. Telefone: +351 291 654 736.</p>
+    <p>Instagram: @niquitacoffeeshop.pt</p>
+  </noscript>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+</html>
+Ficheiros na pasta public/
+
+robots.txt
+
+User-agent: *
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://[[dominio.pt]]/sitemap.xml
+
+llms.txt
+
+# Niquita Coffee Shop
+
+> Café, hamburgueria e bistrô no Funchal, Madeira. Pequeno-almoço, hambúrgueres, pepitos, bolos, smoothies e opções veganas. Aberto todos os dias.
+
+## Informação
+- Morada: R. do Vale da Ajuda 46, Edf. Jardim Fórum Plaza, 9000-116 Funchal, Madeira, Portugal
+- Horário: Seg–Sex 09:00–22:00 · Sáb–Dom 10:00–23:00
+- Telefone: +351 291 654 736
+- Reservas: formulário do site (abre WhatsApp)
+- Instagram: https://www.instagram.com/niquitacoffeeshop.pt/
+- Idiomas do site: português, inglês, alemão, espanhol
+
+## Páginas
+- [Início](https://[[dominio.pt]]/)
+- [English](https://[[dominio.pt]]/en)
+- [Deutsch](https://[[dominio.pt]]/de)
+- [Español](https://[[dominio.pt]]/es)
+
+sitemap.xml
+
+xml
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://[[dominio.pt]]/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://[[dominio.pt]]/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://[[dominio.pt]]/en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://[[dominio.pt]]/de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://[[dominio.pt]]/es"/>
+  </url>
+  <url><loc>https://[[dominio.pt]]/en</loc></url>
+  <url><loc>https://[[dominio.pt]]/de</loc></url>
+  <url><loc>https://[[dominio.pt]]/es</loc></url>
+</urlset>
+
+vercel.json (para /en, /de, /es abrirem a mesma página)
+
+json
+{ "rewrites": [{ "source": "/((?!images|frames|frames-m|assets|.*\\..*).*)", "destination": "/index.html" }] }
+Boas práticas já incluídas no código
+Um único <h1> (no Hero); <h2> por secção; <h3> nos itens.
+Morada, horário e telefone iguais em todo o lado (site, Instagram, Google), o que ajuda muito o SEO local.
+Texto real e específico ("Funchal", "Madeira", "pequeno-almoço", "hambúrgueres", "opções veganas"), não texto genérico.
+Imagens com alt descritivo e loading="lazy".
+Dados estruturados CafeOrCoffeeShop + Restaurant + FAQPage.
+REGRAS DE QUALIDADE E ANIMAÇÃO (mobile)
+Nenhum scroll horizontal acidental (overflow-x:hidden no body e testar a 360px).
+Alvos de toque ≥ 44px. Texto ≥ 16px nos campos (evita zoom no iPhone).
+Marquee, blob e hero a 60fps; no telemóvel, desligar efeitos de hover e o backdrop-blur pesado se houver quebras de frames.
+O formulário funciona sem rato: teclado e leitores de ecrã (labels, aria-pressed, aria-expanded).
+Não carregar frames do vídeo no telemóvel se houver saveData.
+Imagens do hero com fetchPriority="high"; as restantes lazy. Converter para WebP, máx. ~200 KB cada.
+No fim, confirma: (1) o hero troca de tema sozinho e ao tocar nas miniaturas; (2) o idioma muda tudo e o URL muda para /en, /de, /es; (3) "Aberto agora" respeita a hora da Madeira; (4) o formulário atualiza a conversa em tempo real e abre o WhatsApp com a mensagem; (5) mapa e botões de rota abrem; (6) sem erros na consola; (7) tudo legível e fluido a 360px.
+
+=== FIM ===
+
+4. DEPOIS DE GERAR (prompts curtos para ajustar no AI Studio)
+"O hero está pesado no telemóvel. Reduz o blur e o tamanho das imagens do prato."
+"Troca as fotos pelas originais que anexei e converte tudo para WebP."
+"Adiciona a secção de Avaliações do Google com estes textos reais: …" (só com avaliações reais e autorizadas).
+"Ativa o ScrollFramesHero com os frames em /frames e /frames-m."
+"Coloca o número de WhatsApp real: …"
+5. FASES DE ENTREGA (sugestão para vender)
+Fase 1 (hoje): site completo com o Hero de pratos. Já impressiona.
+Fase 2 (upsell): hero "wow" com o hambúrguer a montar-se no scroll.
+Fase 3 (após publicar): reclamar e otimizar a Ficha da Empresa no Google, ligar o site, pedir avaliações. É o que mais pesa no SEO local.

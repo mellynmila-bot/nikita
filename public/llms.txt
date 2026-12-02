@@ -1,0 +1,17 @@
+# Niquita Coffee Shop
+
+> Café, hamburgueria e bistrô no Funchal, Madeira. Pequeno-almoço, hambúrgueres, pepitos, bolos, smoothies e opções veganas. Aberto todos os dias.
+
+## Informação
+- Morada: R. do Vale da Ajuda 46, Edf. Jardim Fórum Plaza, 9000-116 Funchal, Madeira, Portugal
+- Horário: Seg–Sex 09:00–22:00 · Sáb–Dom 10:00–23:00
+- Telefone: +351 291 654 736
+- Reservas: formulário do site (abre WhatsApp)
+- Instagram: https://www.instagram.com/niquitacoffeeshop.pt/
+- Idiomas do site: português, inglês, alemão, espanhol
+
+## Páginas
+- [Início](https://niquitacoffee.pt/)
+- [English](https://niquitacoffee.pt/en)
+- [Deutsch](https://niquitacoffee.pt/de)
+- [Español](https://niquitacoffee.pt/es)

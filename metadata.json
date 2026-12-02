@@ -1,0 +1,8 @@
+{
+  "name": "Niquita Coffee Shop",
+  "description": "Café, hamburgueria, bolos e opções veganas no Funchal, Madeira. Ementa, horários em tempo real, mapa e reservas por WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
