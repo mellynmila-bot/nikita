@@ -8,11 +8,26 @@ import { BurgerArt, CakeArt, CoffeeArt, PancakeArt, ShakeArt, VeganArt } from ".
 const DURATION = 6500;
 
 const STAGES: { id: StageId; Art: () => ReactElement; bg: string; photos: [string, string] }[] = [
-  { id: "burgers", Art: BurgerArt, bg: "#2F5B3E", photos: [IMAGES.burger, IMAGES.fachada] },
+  {
+    id: "burgers",
+    Art: BurgerArt,
+    bg: "#2F5B3E",
+    photos: ["https://i.ibb.co/4HRK5nw/unnamed.webp", "https://i.ibb.co/N6stxdJc/unnamed-12.webp"],
+  },
   { id: "cakes", Art: CakeArt, bg: "#4A3220", photos: [IMAGES.cake, IMAGES.breakfast] },
-  { id: "coffee", Art: CoffeeArt, bg: "#7A5232", photos: [IMAGES.breakfast, IMAGES.interior] },
+  {
+    id: "coffee",
+    Art: CoffeeArt,
+    bg: "#7A5232",
+    photos: ["https://i.ibb.co/s8Fqc4z/unnamed-17.webp", "https://i.ibb.co/d401hXB2/unnamed-15.webp"],
+  },
   { id: "breakfast", Art: PancakeArt, bg: "#2A4A35", photos: [IMAGES.breakfast, IMAGES.cake] },
-  { id: "smoothies", Art: ShakeArt, bg: "#5A3A2A", photos: [IMAGES.smoothie, IMAGES.cake] },
+  {
+    id: "smoothies",
+    Art: ShakeArt,
+    bg: "#5A3A2A",
+    photos: ["https://i.ibb.co/zVpFvXHf/unnamed-14.webp", "https://i.ibb.co/LGpQWMq/unnamed-5.webp"],
+  },
   { id: "vegan", Art: VeganArt, bg: "#1F3A2B", photos: [IMAGES.interior, IMAGES.fachada] },
 ];
 
@@ -28,7 +43,7 @@ function Bubble({ src, className, delay }: { src: string; className: string; del
       decoding="async"
       referrerPolicy="no-referrer"
       onError={() => setOk(false)}
-      className={`pointer-events-none absolute h-24 w-24 rounded-full border-4 border-[var(--mustard)] object-cover shadow-xl md:h-32 md:w-32 ${className}`}
+      className={`pointer-events-none absolute h-20 w-20 rounded-full border-4 border-[var(--mustard)] object-cover shadow-xl sm:h-24 sm:w-24 md:h-32 md:w-32 ${className}`}
       initial={{ scale: 0, rotate: -30, opacity: 0 }}
       animate={{ scale: 1, rotate: 0, opacity: 1 }}
       transition={{ type: "spring", stiffness: 200, damping: 14, delay }}
@@ -143,8 +158,8 @@ export function FoodShowcase() {
               <div className="absolute inset-[8%]">
                 <s.Art />
               </div>
-              <Bubble src={s.photos[0]} className="-bottom-2 -left-1 md:-left-6" delay={0.5} />
-              <Bubble src={s.photos[1]} className="-right-1 top-0 md:-right-6" delay={0.8} />
+              <Bubble src={s.photos[0]} className="bottom-0 left-0 md:-bottom-2 md:-left-6" delay={0.5} />
+              <Bubble src={s.photos[1]} className="right-0 top-0 md:-right-6" delay={0.8} />
             </motion.div>
           </AnimatePresence>
         </motion.div>

@@ -5,27 +5,26 @@ import { useT } from "../i18n";
 import { Reveal, SmartImage } from "./utils";
 
 const GRID_PICS = [
-  { src: "https://i.ibb.co/xKQV4Zfk/unnamed-1.jpg", alt: "Niquita Coffee Shop — Galeria 1" },
-  { src: "https://i.ibb.co/QjrRs9LT/unnamed-16.webp", alt: "Niquita Coffee Shop — Galeria 2" },
-  { src: "https://i.ibb.co/wFqtYP0R/unnamed.jpg", alt: "Niquita Coffee Shop — Galeria 3" },
-  { src: "https://i.ibb.co/MyBRc0X8/unnamed-15.webp", alt: "Niquita Coffee Shop — Galeria 4" },
-  { src: "https://i.ibb.co/zVpFvXHf/unnamed-14.webp", alt: "Niquita Coffee Shop — Galeria 5" },
-  { src: "https://i.ibb.co/Gvw03BJ7/unnamed-13.webp", alt: "Niquita Coffee Shop — Galeria 6" },
+  { src: "https://i.ibb.co/QjrRs9LT/unnamed-16.webp", alt: "Niquita Coffee Shop — Galeria 1" },
+  { src: "https://i.ibb.co/zVpFvXHf/unnamed-14.webp", alt: "Niquita Coffee Shop — Galeria 2" },
+  { src: "https://i.ibb.co/Gvw03BJ7/unnamed-13.webp", alt: "Niquita Coffee Shop — Galeria 3" },
+  { src: "https://i.ibb.co/N6stxdJc/unnamed-12.webp", alt: "Niquita Coffee Shop — Galeria 4" },
+  { src: "https://i.ibb.co/whtkhkhV/unnamed-11.webp", alt: "Niquita Coffee Shop — Galeria 5" },
+  { src: "https://i.ibb.co/r2Sc7LWJ/unnamed-10.webp", alt: "Niquita Coffee Shop — Galeria 6" },
 ];
 
 const CAROUSEL_PICS = [
-  { src: "https://i.ibb.co/N6stxdJc/unnamed-12.webp", alt: "Niquita Coffee Shop — Galeria 7" },
-  { src: "https://i.ibb.co/whtkhkhV/unnamed-11.webp", alt: "Niquita Coffee Shop — Galeria 8" },
-  { src: "https://i.ibb.co/r2Sc7LWJ/unnamed-10.webp", alt: "Niquita Coffee Shop — Galeria 9" },
-  { src: "https://i.ibb.co/rKn3mLKm/unnamed-9.webp", alt: "Niquita Coffee Shop — Galeria 10" },
-  { src: "https://i.ibb.co/1tDb2pYy/unnamed-8.webp", alt: "Niquita Coffee Shop — Galeria 11" },
-  { src: "https://i.ibb.co/r2fKhYPB/unnamed-7.webp", alt: "Niquita Coffee Shop — Galeria 12" },
-  { src: "https://i.ibb.co/8L1dgcKJ/unnamed-6.webp", alt: "Niquita Coffee Shop — Galeria 13" },
-  { src: "https://i.ibb.co/LGpQWMq/unnamed-5.webp", alt: "Niquita Coffee Shop — Galeria 14" },
-  { src: "https://i.ibb.co/gLSFQxFK/unnamed-4.webp", alt: "Niquita Coffee Shop — Galeria 15" },
-  { src: "https://i.ibb.co/S8bz3DX/unnamed-3.webp", alt: "Niquita Coffee Shop — Galeria 16" },
-  { src: "https://i.ibb.co/k2vnKxW7/unnamed-2.webp", alt: "Niquita Coffee Shop — Galeria 17" },
-  { src: "https://i.ibb.co/4HRK5nw/unnamed.webp", alt: "Niquita Coffee Shop — Galeria 18" },
+  { src: "https://i.ibb.co/rKn3mLKm/unnamed-9.webp", alt: "Niquita Coffee Shop — Galeria 7" },
+  { src: "https://i.ibb.co/1tDb2pYy/unnamed-8.webp", alt: "Niquita Coffee Shop — Galeria 8" },
+  { src: "https://i.ibb.co/r2fKhYPB/unnamed-7.webp", alt: "Niquita Coffee Shop — Galeria 9" },
+  { src: "https://i.ibb.co/8L1dgcKJ/unnamed-6.webp", alt: "Niquita Coffee Shop — Galeria 10" },
+  { src: "https://i.ibb.co/LGpQWMq/unnamed-5.webp", alt: "Niquita Coffee Shop — Galeria 11" },
+  { src: "https://i.ibb.co/gLSFQxFK/unnamed-4.webp", alt: "Niquita Coffee Shop — Galeria 12" },
+  { src: "https://i.ibb.co/S8bz3DX/unnamed-3.webp", alt: "Niquita Coffee Shop — Galeria 13" },
+  { src: "https://i.ibb.co/k2vnKxW7/unnamed-2.webp", alt: "Niquita Coffee Shop — Galeria 14" },
+  { src: "https://i.ibb.co/4HRK5nw/unnamed.webp", alt: "Niquita Coffee Shop — Galeria 15" },
+  { src: "https://i.ibb.co/s8Fqc4z/unnamed-17.webp", alt: "Niquita Coffee Shop — Galeria 16" },
+  { src: "https://i.ibb.co/d401hXB2/unnamed-15.webp", alt: "Niquita Coffee Shop — Galeria 17" },
 ];
 
 const ALL_PICS = [...GRID_PICS, ...CAROUSEL_PICS];
@@ -78,7 +77,7 @@ export function Gallery() {
               viewport={{ once: true, margin: "-40px" }}
               transition={{ delay: (i % 3) * 0.08 }}
               whileTap={{ scale: 0.98 }}
-              className="aspect-[4/5] w-full cursor-pointer overflow-hidden rounded-3xl focus-visible:outline-2 focus-visible:outline-[var(--mustard)]"
+              className="aspect-[4/5] w-full cursor-pointer overflow-hidden rounded-2xl focus-visible:outline-2 focus-visible:outline-[var(--mustard)] sm:rounded-3xl"
               aria-label={pic.alt}
             >
               <SmartImage
@@ -103,7 +102,7 @@ export function Gallery() {
                   type="button"
                   onClick={() => setSelIdx(GRID_PICS.length + idx)}
                   aria-label={pic.alt}
-                  className="mr-3 aspect-[4/5] w-[190px] shrink-0 cursor-pointer overflow-hidden rounded-3xl focus-visible:outline-2 focus-visible:outline-[var(--mustard)] md:mr-5 md:w-[250px]"
+                  className="mr-3 aspect-[4/5] w-[170px] shrink-0 cursor-pointer overflow-hidden rounded-2xl focus-visible:outline-2 focus-visible:outline-[var(--mustard)] sm:w-[200px] sm:rounded-3xl md:mr-5 md:w-[250px]"
                 >
                   <SmartImage
                     src={pic.src}
@@ -167,7 +166,7 @@ export function Gallery() {
                 e.stopPropagation();
                 prev();
               }}
-              className="absolute left-4 top-1/2 grid h-11 w-11 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-white/15 text-white transition hover:bg-white/25"
+              className="absolute left-3 top-1/2 grid h-11 w-11 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-white/15 text-white transition hover:bg-white/25 sm:left-4"
               aria-label="Foto anterior"
             >
               <ChevronLeft size={24} />
@@ -178,7 +177,7 @@ export function Gallery() {
                 e.stopPropagation();
                 next();
               }}
-              className="absolute right-4 top-1/2 grid h-11 w-11 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-white/15 text-white transition hover:bg-white/25"
+              className="absolute right-3 top-1/2 grid h-11 w-11 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-white/15 text-white transition hover:bg-white/25 sm:right-4"
               aria-label="Foto seguinte"
             >
               <ChevronRight size={24} />

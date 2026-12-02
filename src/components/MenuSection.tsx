@@ -4,19 +4,6 @@ import { useT } from "../i18n";
 import { IMAGES } from "../site.config";
 import { Reveal, SmartImage } from "./utils";
 
-const VEGAN = [
-  ["Empanada Vegana", "4,99€"],
-  ["Arepa Vegana", "8,99€"],
-  ["Prego Vegano", "9,99€"],
-  ["Nuggets Veganos", "9,99€"],
-  ["Salada Vegana", "10,99€"],
-  ["Cachapa Vegana", "13,99€"],
-  ["Prato Vegano", "13,99€"],
-  ["Prego no Prato Vegano", "13,99€"],
-  ["Pepito Vegano", "13,99€"],
-  ["Sobremesa Vegana (Açaí)", "9,99€"],
-] as const;
-
 const FAV_IMG = [
   IMAGES.burger,
   IMAGES.breakfast,
@@ -97,13 +84,13 @@ export function MenuSection() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -14 }}
               transition={{ duration: 0.3 }}
-              className="chalk chalk-text mt-8 p-6 md:p-12"
+              className="chalk chalk-text mt-8 !border-[6px] p-5 sm:!border-[10px] sm:p-6 md:p-12"
             >
-              <h3 className="font-display text-center text-3xl font-extrabold tracking-wide uppercase md:text-5xl">
+              <h3 className="font-display text-center text-2xl font-extrabold tracking-wide uppercase sm:text-3xl md:text-5xl">
                 {t.menu.veganTitle}
               </h3>
-              <ul className="mx-auto mt-8 max-w-2xl">
-                {VEGAN.map(([n, p], i) => (
+              <ul className="mx-auto mt-6 max-w-2xl sm:mt-8">
+                {t.menu.veganItems.map(([n, p], i) => (
                   <motion.li
                     key={n}
                     initial={{ opacity: 0, x: -16 }}
@@ -112,12 +99,12 @@ export function MenuSection() {
                     className="chalk-line flex items-baseline justify-between gap-4 py-3 text-base md:text-xl"
                   >
                     <span>{n}</span>
-                    <span className="font-bold tabular-nums text-[var(--mustard)]">{p}</span>
+                    <span className="shrink-0 font-bold tabular-nums text-[var(--mustard)]">{p}</span>
                   </motion.li>
                 ))}
                 <li className="flex justify-between py-3 text-base md:text-xl">
                   <span>{t.menu.extra}</span>
-                  <span className="font-bold tabular-nums text-[var(--mustard)]">3,99€</span>
+                  <span className="shrink-0 font-bold tabular-nums text-[var(--mustard)]">3,99€</span>
                 </li>
               </ul>
               <p className="mt-5 text-center text-xs opacity-75">{t.menu.veganNote}</p>

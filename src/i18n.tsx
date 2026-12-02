@@ -139,6 +139,18 @@ export const T = {
         "Pepito",
         "Cachorro com queijo e bacon",
       ],
+      veganItems: [
+        ["Empanada Vegana", "4,99€"],
+        ["Arepa Vegana", "8,99€"],
+        ["Prego Vegano", "9,99€"],
+        ["Nuggets Veganos", "9,99€"],
+        ["Salada Vegana", "10,99€"],
+        ["Cachapa Vegana", "13,99€"],
+        ["Prato Vegano", "13,99€"],
+        ["Prego no Prato Vegano", "13,99€"],
+        ["Pepito Vegano", "13,99€"],
+        ["Sobremesa Vegana (Açaí)", "9,99€"],
+      ],
     },
     gallery: {
       eyebrow: "Galeria",
@@ -152,6 +164,11 @@ export const T = {
       p2: "Aqui cabe tudo: o pequeno-almoço de quem vai trabalhar, o hambúrguer da pausa, a sobremesa da tarde e as opções veganas para quem as procura.",
       quote: "Chega como cliente. Sai como da casa.",
       by: "A equipa do Niquita",
+    },
+    space: {
+      eyebrow: "O nosso cantinho",
+      title: "O espaço do Niquita.",
+      sub: "Madeira, plantas e boa energia no coração do Funchal. Toca numa foto para ampliar.",
     },
     ig: {
       eyebrow: "Instagram",
@@ -317,6 +334,18 @@ export const T = {
         "Pepito",
         "Hot dog with cheese and bacon",
       ],
+      veganItems: [
+        ["Vegan Empanada", "4,99€"],
+        ["Vegan Arepa", "8,99€"],
+        ["Vegan Prego Sandwich", "9,99€"],
+        ["Vegan Nuggets", "9,99€"],
+        ["Vegan Salad", "10,99€"],
+        ["Vegan Cachapa", "13,99€"],
+        ["Vegan Plate", "13,99€"],
+        ["Vegan Prego on a Plate", "13,99€"],
+        ["Vegan Pepito", "13,99€"],
+        ["Vegan Dessert (Açaí)", "9,99€"],
+      ],
     },
     gallery: {
       eyebrow: "Gallery",
@@ -330,6 +359,11 @@ export const T = {
       p2: "There is something for everyone: a workday breakfast, a burger on your break, an afternoon dessert and vegan options for those who look for them.",
       quote: "Arrive as a guest. Leave like family.",
       by: "The Niquita team",
+    },
+    space: {
+      eyebrow: "Inside",
+      title: "The Niquita space.",
+      sub: "Wood, greenery and warm vibes in the heart of Funchal. Tap any photo to expand.",
     },
     ig: {
       eyebrow: "Instagram",
@@ -495,6 +529,18 @@ export const T = {
         "Pepito",
         "Hot Dog mit Käse und Speck",
       ],
+      veganItems: [
+        ["Vegane Empanada", "4,99€"],
+        ["Vegane Arepa", "8,99€"],
+        ["Veganes Prego-Sandwich", "9,99€"],
+        ["Vegane Nuggets", "9,99€"],
+        ["Veganer Salat", "10,99€"],
+        ["Vegane Cachapa", "13,99€"],
+        ["Veganer Teller", "13,99€"],
+        ["Veganes Prego auf dem Teller", "13,99€"],
+        ["Veganes Pepito", "13,99€"],
+        ["Veganes Dessert (Açaí)", "9,99€"],
+      ],
     },
     gallery: {
       eyebrow: "Galerie",
@@ -508,6 +554,11 @@ export const T = {
       p2: "Hier ist für jeden etwas dabei: das Frühstück vor der Arbeit, der Burger in der Pause, das Dessert am Nachmittag und vegane Optionen für alle, die sie suchen.",
       quote: "Komm als Gast. Geh wie ein Freund.",
       by: "Das Niquita-Team",
+    },
+    space: {
+      eyebrow: "Unser Raum",
+      title: "Das Ambiente im Niquita.",
+      sub: "Holz, Pflanzen und gute Stimmung mitten in Funchal. Tippe auf ein Foto zum Vergrößern.",
     },
     ig: {
       eyebrow: "Instagram",
@@ -673,6 +724,18 @@ export const T = {
         "Pepito",
         "Perrito con queso y bacon",
       ],
+      veganItems: [
+        ["Empanada Vegana", "4,99€"],
+        ["Arepa Vegana", "8,99€"],
+        ["Prego Vegano", "9,99€"],
+        ["Nuggets Veganos", "9,99€"],
+        ["Ensalada Vegana", "10,99€"],
+        ["Cachapa Vegana", "13,99€"],
+        ["Plato Vegano", "13,99€"],
+        ["Prego al Plato Vegano", "13,99€"],
+        ["Pepito Vegano", "13,99€"],
+        ["Postre Vegano (Açaí)", "9,99€"],
+      ],
     },
     gallery: {
       eyebrow: "Galería",
@@ -686,6 +749,11 @@ export const T = {
       p2: "Aquí cabe de todo: el desayuno de quien va a trabajar, la hamburguesa de la pausa, el postre de la tarde y opciones veganas para quien las busca.",
       quote: "Llega como cliente. Sal como de la casa.",
       by: "El equipo de Niquita",
+    },
+    space: {
+      eyebrow: "Nuestro local",
+      title: "El espacio de Niquita.",
+      sub: "Madera, plantas y buena energía en el corazón de Funchal. Toca una foto para ampliar.",
     },
     ig: {
       eyebrow: "Instagram",

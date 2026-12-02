@@ -157,8 +157,8 @@ export function ReserveForm() {
               </div>
             )}
 
-            <div className="grid grid-cols-2 gap-3">
-              <div>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div className="min-w-0">
                 <label className="mb-1 block text-sm font-bold" htmlFor="reserve-date">
                   {t.form.date}
                 </label>
@@ -171,7 +171,7 @@ export function ReserveForm() {
                   onChange={(e) => set("date", e.target.value)}
                 />
               </div>
-              <div>
+              <div className="min-w-0">
                 <label className="mb-1 block text-sm font-bold" htmlFor="reserve-time">
                   {t.form.time}
                 </label>

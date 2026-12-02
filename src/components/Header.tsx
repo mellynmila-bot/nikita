@@ -27,14 +27,14 @@ export function Header() {
         solid ? "bg-[var(--forest)]/95 backdrop-blur-md shadow-lg" : "bg-transparent"
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 md:gap-8 md:px-8">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:px-4 md:gap-8 md:px-8">
         <a
           href="#inicio"
-          className="flex shrink-0 items-center gap-2.5 text-[var(--cream)] whitespace-nowrap"
+          className="flex shrink-0 items-center gap-2 text-[var(--cream)] whitespace-nowrap"
           aria-label={SITE.name}
         >
-          <NiquitaLogo className="h-9 w-9 shrink-0" />
-          <span className="font-display text-lg font-extrabold tracking-tight">Niquita</span>
+          <NiquitaLogo className="h-8 w-8 shrink-0 sm:h-9 sm:w-9" />
+          <span className="font-display text-base font-extrabold tracking-tight sm:text-lg">Niquita</span>
         </a>
 
         <nav className="hidden items-center gap-6 text-sm font-semibold text-[var(--cream)]/90 lg:flex">
@@ -49,7 +49,7 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-2.5">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
           <div
             className="flex rounded-full bg-white/10 p-0.5 text-[11px] font-bold text-[var(--cream)]"
             role="group"
@@ -61,7 +61,7 @@ export function Header() {
                 type="button"
                 onClick={() => setLang(l)}
                 aria-pressed={lang === l}
-                className={`relative min-h-[32px] min-w-[32px] rounded-full px-2.5 py-1 uppercase transition-colors cursor-pointer ${
+                className={`relative min-h-[32px] min-w-[28px] rounded-full px-2 py-1 uppercase transition-colors cursor-pointer sm:min-w-[32px] sm:px-2.5 ${
                   lang === l ? "text-[var(--charcoal)]" : "hover:text-[var(--mustard)]"
                 }`}
               >
@@ -76,10 +76,6 @@ export function Header() {
               </button>
             ))}
           </div>
-
-          <a href="#reservar" className="btn btn-primary hidden !min-h-[40px] !px-5 !py-2 text-sm md:inline-flex">
-            {t.nav.book}
-          </a>
 
           <button
             type="button"
